@@ -131,15 +131,15 @@ class ReportController extends Controller
 
             if($report == 'hours-volunteered')
             {
-                $this->hoursVolunteeredReport($event, $request);
+                return $this->hoursVolunteeredReport($event, $request);
             }
             elseif($report == 'shifts-filled')
             {
-                $this->shiftsFilledReport($event, $request);
+                return $this->shiftsFilledReport($event, $request);
             }
             elseif($report == 'popular-camps')
             {
-                $this->popularCampsReport($event, $request);
+                return $this->popularCampsReport($event, $request);
             }
         }
     }
@@ -225,7 +225,7 @@ class ReportController extends Controller
             }
         }
 
-        $this->generateCSV('Volunteer DB User Report - ' . date('Y-m-d H:i:s'), $columns, $data);
+        return $this->generateCSV('Volunteer DB User Report - ' . date('Y-m-d H:i:s'), $columns, $data);
     }
 
     private function departmentReport($event, $request)
@@ -307,7 +307,7 @@ class ReportController extends Controller
             }
         }
 
-        $this->generateCSV('Volunteer DB Department Report - ' . date('Y-m-d H:i:s'), $columns, $data);
+        return $this->generateCSV('Volunteer DB Department Report - ' . date('Y-m-d H:i:s'), $columns, $data);
     }
 
     private function hoursVolunteeredReport($event, $request)
@@ -388,7 +388,7 @@ class ReportController extends Controller
         // Sort the collection and save it back into the data array
         $data = $collection->sortBy('last_name')->sortByDesc('hours');
 
-        $this->generateCSV('Volunteer DB Hours Volunteered Report - ' . date('Y-m-d H:i:s'), $columns, $data);
+        return $this->generateCSV('Volunteer DB Hours Volunteered Report - ' . date('Y-m-d H:i:s'), $columns, $data);
     }
 
     private function shiftsFilledReport($event, $request)
@@ -446,7 +446,7 @@ class ReportController extends Controller
             'percent' => number_format($total['filled'] / ($total['filled'] + $total['empty']) * 100, 2)
         ];
 
-        $this->generateCSV('Volunteer DB Shifts Filled Report - ' . date('Y-m-d H:i:s'), $columns, $data);
+        return $this->generateCSV('Volunteer DB Shifts Filled Report - ' . date('Y-m-d H:i:s'), $columns, $data);
     }
 
     private function popularCampsReport($event, $request)
@@ -536,41 +536,34 @@ class ReportController extends Controller
         // Sort the collection and save it back into the data array
         $data = $collection->sortByDesc('slots');
 
-        $this->generateCSV('Volunteer DB Camps Report - ' . date('Y-m-d H:i:s'), $columns, $data);
+        return $this->generateCSV('Volunteer DB Camps Report - ' . date('Y-m-d H:i:s'), $columns, $data);
     }
 
     private function generateCSV($filename, $columns, $data)
     {
         $filename = $filename . '.csv';
 
-        header('Content-Type: text/csv');
-        header('Content-Disposition: attachment;filename="' . $filename . '"');
-
-        $columnNames = array_values($columns);
-
-        $file = fopen('php://output', 'w');
-        fputcsv($file, $columnNames);
-
-        foreach($data as $row)
+        // Return a download response instead of writing headers by hand,
+        // so Laravel sends the headers itself (fixes "headers already sent")
+        return response()->streamDownload(function () use ($columns, $data)
         {
-            $output = [];
+            $file = fopen('php://output', 'w');
+            fputcsv($file, array_values($columns), ',', '"', '\\');
 
-            foreach($columns as $column => $columnName)
+            foreach($data as $row)
             {
-                if(isset($row[$column]))
+                $output = [];
+
+                foreach($columns as $column => $columnName)
                 {
-                    $output[] = $row[$column];
+                    $output[] = isset($row[$column]) ? $row[$column] : '';
                 }
-                else
-                {
-                    $output[] = '';
-                }
+
+                fputcsv($file, $output, ',', '"', '\\');
             }
 
-            fputcsv($file, $output);
-        }
-
-        fclose($file);
+            fclose($file);
+        }, $filename, ['Content-Type' => 'text/csv']);
     }
 
     private function splitName($name)
