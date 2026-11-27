@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Input;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -124,7 +123,7 @@ class AdminController extends Controller
     // Update user, userData, userRole
     function userProfileUpdate(User $user, Request $request)
     {
-        $inputs = Input::all();
+        $inputs = request()->all();
         $roles = $request->get('roles');
 
         if($roles)
@@ -133,7 +132,7 @@ class AdminController extends Controller
             UserRole::assign($user, $roles);
         }
 
-        $user->update(Input::only('name', 'email'));
+        $user->update(request()->only('name', 'email'));
         $user->save();
         
         foreach ($inputs as $key => $value)

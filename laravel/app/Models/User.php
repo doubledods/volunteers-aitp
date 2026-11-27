@@ -20,7 +20,9 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
     protected $table = 'users';
 
     protected $fillable = ['name', 'email', 'password'];
-    protected $dates = ['created_at', 'updated_at', 'reset_time'];
+    protected $casts = [
+        'reset_time' => 'datetime',
+    ];
 
     // Users have roles
     public function roles()

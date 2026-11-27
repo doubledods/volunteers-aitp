@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
@@ -18,10 +17,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        \URL::forceScheme('https'); 
+        if (config('app.force_https')) {
+            \URL::forceScheme('https');
+        }
+
+        // Laravel 8+ defaults to Tailwind pagination; keep the published Bootstrap 3 views
+        \Illuminate\Pagination\Paginator::defaultView('pagination::default');
+        \Illuminate\Pagination\Paginator::defaultSimpleView('pagination::simple-default');
+
         Validator::extend('account', function($attribute, $value, $parameters)
         {
-            $user = User::where('name', Input::get('name'))->orWhere('email', Input::get('name'))->first();
+            $user = User::where('name', request()->input('name'))->orWhere('email', request()->input('name'))->first();
 
             if(!is_null($user))
             {
@@ -41,7 +47,7 @@ class AppServiceProvider extends ServiceProvider
             else
             {
                 // Otherwise, try to get the username from form input
-                $user = User::where('name', Input::get('name'))->orWhere('email', Input::get('name'))->first();
+                $user = User::where('name', request()->input('name'))->orWhere('email', request()->input('name'))->first();
 
                 if(is_null($user))
                 {

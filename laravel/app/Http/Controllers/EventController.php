@@ -191,7 +191,7 @@ class EventController extends Controller
         $departments = $event->departments;
 
         // Find the difference of the start dates
-        $difference = $startDate->diffInSeconds($newStartDate);
+        $difference = (int) $startDate->diffInSeconds($newStartDate);
 
         // Create new event from old event data
         $newEvent = Event::create([

@@ -52,6 +52,9 @@ return [
     |
     */
 
+    // Set FORCE_HTTPS=false in .env on a dev copy served over plain http
+    'force_https' => env('FORCE_HTTPS', true),
+
     'timezone' => 'America/Denver',
 
     /*
@@ -159,7 +162,6 @@ return [
         /*
          * Custom Service Providers!
          */
-        Collective\Html\HtmlServiceProvider::class,
 
     ],
 
@@ -191,7 +193,6 @@ return [
         'File'      => Illuminate\Support\Facades\File::class,
         'Gate'      => Illuminate\Support\Facades\Gate::class,
         'Hash'      => Illuminate\Support\Facades\Hash::class,
-        'Input'     => Illuminate\Support\Facades\Input::class,
         'Inspiring' => Illuminate\Foundation\Inspiring::class,
         'Lang'      => Illuminate\Support\Facades\Lang::class,
         'Log'       => Illuminate\Support\Facades\Log::class,
@@ -209,8 +210,7 @@ return [
         'URL'       => Illuminate\Support\Facades\URL::class,
         'Validator' => Illuminate\Support\Facades\Validator::class,
         'View'      => Illuminate\Support\Facades\View::class,
-        'Form'      => Illuminate\Html\FormFacade::class,
-        'Html'      => Illuminate\Html\HtmlFacade::class,
+        'Form'      => App\Support\Form::class,
         'Auth'      => Illuminate\Support\Facades\Auth::class,
     ],
 
