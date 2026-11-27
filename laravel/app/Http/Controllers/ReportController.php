@@ -215,7 +215,7 @@ class ReportController extends Controller
                     'last_name' => $name['last'],
                     'burner_name' => Helpers::displayName($user),
                     'email' => $user->email,
-                    'day' => $date->formatLocalized('%A'),
+                    'day' => $date->format('l'),
                     'date' => $date->format('m/d/Y'),
                     'department' => $slot->department->name,
                     'shift' => $slot->schedule->shift->name,
@@ -283,7 +283,7 @@ class ReportController extends Controller
                 [
                     'department' => $department->name,
                     'shift' => $slot->schedule->shift->name,
-                    'day' => $date->formatLocalized('%A'),
+                    'day' => $date->format('l'),
                     'date' => $date->format('m/d/Y'),
                     'start_time' => $slot->start_time,
                     'end_time' => $slot->end_time

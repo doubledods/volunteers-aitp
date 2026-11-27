@@ -312,7 +312,7 @@ class Event extends Model
 
                 $days[] = (object)
                 [
-                    'name' => $date->formatLocalized('%A'),
+                    'name' => $date->format('l'),
                     'date' => clone $date
                 ];
 

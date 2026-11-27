@@ -69,7 +69,7 @@ use App\Helpers;
                     <?php
 
                     $date = new Carbon($slot->start_date);
-                    $day = $date->formatLocalized('%A');
+                    $day = $date->format('l');
                     $start = strtotime($slot->start_time);
                     $end = strtotime($slot->end_time);
 
