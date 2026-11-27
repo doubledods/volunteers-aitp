@@ -23,7 +23,7 @@ class UserController extends Controller
     public function create(UserRequest $request)
     {
         // adding secret invite logic
-        $expected = env('REGISTER_INVITE');
+        $expected = config('app.register_invite');
         $given = trim((string) $request->get('invite'));
 
         if ($expected === null || $expected === '' || !hash_equals($expected, $given)) {

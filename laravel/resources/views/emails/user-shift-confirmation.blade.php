@@ -6,7 +6,7 @@
     For volunteer ticketing information, please visit the {{ $event_name }} ticketing webpage. 
 </p>
 <p>
-    If you did NOT sign up for this shift or would like to CANCEL this shift, <a href="{{ env('SITE_URL').'/slot/'.$slot->id.'/view' }}">click here</a>.
+    If you did NOT sign up for this shift or would like to CANCEL this shift, <a href="{{ config('app.site_url').'/slot/'.$slot->id.'/view' }}">click here</a>.
 </p>
 <p>
     Otherwise, we look forward to seeing you there!

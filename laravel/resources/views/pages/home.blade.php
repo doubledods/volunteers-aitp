@@ -2,9 +2,9 @@
 
 @section('content')
     <div class="jumbotron">
-        <h1>{{ env('SITE_NAME', 'Hello World!') }}</h1>
+        <h1>{{ config('app.site_name') }}</h1>
 
-        {!! env('SITE_DESCRIPTION', '[Site description goes here]') !!}
+        {!! config('app.site_description') !!}
 
         <hr>
 

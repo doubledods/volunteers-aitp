@@ -214,4 +214,20 @@ return [
         'Auth'      => Illuminate\Support\Facades\Auth::class,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Move env() calls into config
+    |--------------------------------------------------------------------------
+    |
+    | `env()` returns `null` outside config files whenever 
+    | `php artisan config:cache` has been run. This fixes things.
+    | This would silently disable registration (invite check) and blank site name in emails.
+    |
+    */
+
+    'site_name'        => env('SITE_NAME', 'Volunteer Database'),
+    'site_url'         => env('SITE_URL'),
+    'site_description' => env('SITE_DESCRIPTION', '[Site description goes here]'),
+    'register_invite'  => env('REGISTER_INVITE'),
+
 ];
