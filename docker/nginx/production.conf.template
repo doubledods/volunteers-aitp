@@ -33,6 +33,12 @@ server {
     root /var/www/laravel/public;
     index index.php;
 
+    # User uploads are private: served only through /upload/{id}/file,
+    # which checks the viewer is the owner or an admin
+    location ^~ /files/user/ {
+        return 404;
+    }
+
     location / {
         try_files $uri $uri/ /index.php?$query_string;
     }

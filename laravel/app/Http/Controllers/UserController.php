@@ -72,6 +72,9 @@ class UserController extends Controller
         // Check if the username / password are valid
         if($this->auth->attempt($credentials))
         {
+            // New session ID on login, so a session ID set before login
+            // (session fixation) can't be used to ride the logged-in session
+            $request->session()->regenerate();
             $request->session()->flash('success', 'You are now logged in!');
 
             // Update last login date
@@ -108,7 +111,11 @@ class UserController extends Controller
     // Log a user out
     public function logout(Request $request)
     {
-        $request->session()->flush();
+        // Log out properly: clear the auth state (including any remember-me
+        // token), throw away the old session and issue a fresh CSRF token
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         $request->session()->flash('success', 'You are now logged out!');
         return redirect('/');
     }
@@ -182,6 +189,12 @@ class UserController extends Controller
         }
 
         $user->password = bcrypt($input['password']);
+
+        // Reset links are single-use: clear the token once it's been used.
+        // Empty string, not null: the column is NOT NULL, and an empty token
+        // can never match the /forgot/{token} route.
+        // reset_time is kept so the once-a-day reset limit still applies.
+        $user->reset_token = '';
         $user->save();
 
         $request->session()->flash('success', 'Your password has been reset, you may now log in.');

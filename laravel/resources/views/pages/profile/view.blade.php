@@ -104,7 +104,7 @@ use App\Helpers;
                     <tr>
                         <td>{{ $upload->name }}</td>
                         <td>{{ $upload->description }}</td>
-                        <td><a href='/files/user/{{ $upload->file }}'>{{ $upload->file }}</a></td>
+                        <td><a href='/upload/{{ $upload->id }}/file' target='_blank'>{{ $upload->file }}</a></td>
                         <td>{{ ucwords($upload->status) }}</td>
                     </tr>
                 @endforeach

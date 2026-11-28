@@ -138,19 +138,16 @@ class ProfileController extends Controller
             return redirect('/profile');
         }
         
-        // Create upload folder if it doesn't exist
-        if(!file_exists(public_path() . '/files/user'))
-        {
-            mkdir(public_path() . '/files/user', 0755, true);
-        }
+        // Uploads are stored outside public/ (storage/app/uploads) so they can
+        // only be reached through uploadFile() below, which checks who's asking
+        $uploaded = $request->file('file');
 
-        // Make sure the original filename is sanitized
-        $file = pathinfo($request->file('file')->getClientOriginalName());
-        $fileName = preg_replace('/[^a-z0-9-_]/i', '', $file['filename']) . "." . preg_replace('/[^a-z0-9-_]/i', '', $file['extension']);
+        // Sanitize the original name, but take the extension from the file's
+        // actual contents (validated in UploadRequest), not from the client
+        $baseName = preg_replace('/[^a-z0-9-_]/i', '', pathinfo($uploaded->getClientOriginalName(), PATHINFO_FILENAME));
+        $fileName = time() . '-' . $baseName . '.' . $uploaded->extension();
 
-        // Move file to uploads directory
-        $fileName = time() . '-' . $fileName;
-        $request->file('file')->move(public_path() . '/files/user', $fileName);
+        $uploaded->move(UserUpload::storageDirectory(), $fileName);
 
         // Create a new user upload
         $upload = new UserUpload(); 
@@ -167,5 +164,37 @@ class ProfileController extends Controller
 
         $request->session()->flash('success', 'Your file was uploaded.');
         return redirect('/profile');
+    }
+
+    // Serve an uploaded file to its owner or an admin
+    function uploadFile(UserUpload $upload)
+    {
+        $user = Auth::user();
+
+        if($upload->user_id != $user->id && !$user->hasRole('admin'))
+        {
+            abort(403);
+        }
+
+        $path = $upload->path();
+
+        if(is_null($path))
+        {
+            abort(404);
+        }
+
+        // Images and PDFs open in the browser; anything else (only possible for
+        // files uploaded before validation existed) is forced to download so it
+        // can't run as a page on this site
+        $inline = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'];
+        $mime = mime_content_type($path);
+        $headers = ['X-Content-Type-Options' => 'nosniff'];
+
+        if(in_array($mime, $inline))
+        {
+            return response()->file($path, $headers + ['Content-Type' => $mime]);
+        }
+
+        return response()->download($path, $upload->file, $headers);
     }
 }

@@ -10,7 +10,11 @@
     </p>
 
     <p>
-        After uploading a file, it will be reviwed by administrator and you will be notified when it is approved.
+        After uploading a file, it will be reviewed by an administrator and you will be notified when it is approved.
+    </p>
+
+    <p>
+        Accepted file types: PDF, JPG, PNG, GIF, WebP or HEIC, up to 9 MB.
     </p>
 
     {!! Form::open(['files' => true]) !!}

@@ -26,7 +26,10 @@ class UploadRequest extends Request
         return
         [
             'name' => 'required|min:3',
-            'file' => 'required'
+            // Certifications are PDFs or photos. Anything else (html, svg, scripts)
+            // is rejected. 9 MB stays under PHP's 10M post_max_size so the user
+            // gets a validation message instead of an empty request.
+            'file' => 'required|file|mimes:pdf,jpg,jpeg,png,gif,webp,heic|max:9216'
         ];
     }
 }

@@ -109,6 +109,7 @@ Route::post('/profile/edit', 'ProfileController@edit');
 
 Route::get('/profile/upload', 'ProfileController@uploadForm');
 Route::post('/profile/upload', 'ProfileController@upload');
+Route::get('/upload/{upload}/file', 'ProfileController@uploadFile');
 
 
 // Admin routes

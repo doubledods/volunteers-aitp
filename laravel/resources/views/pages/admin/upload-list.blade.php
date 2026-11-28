@@ -36,7 +36,7 @@ $statuses =
                     <td><a href="/user/{{ $upload->user->id }}">{{ $upload->user->name }}</a></td>
                     <td>{{ $upload->name }}</td>
                     <td>{{ $upload->description }}</td>
-                    <td><a href='/files/user/{{ $upload->file }}'>{{ $upload->file }}</a></td>
+                    <td><a href='/upload/{{ $upload->id }}/file' target='_blank'>{{ $upload->file }}</a></td>
                     <td>
                         <select class="upload-status" data-status="{{ $upload->status }}">
                             @foreach($statuses as $status => $title)
