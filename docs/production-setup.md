@@ -43,7 +43,7 @@ docker ps
 ## 3. Clone and Configure
 
 ```sh
-git clone https://github.com/playasoft/volunteers.git
+git clone https://github.com/doubledods/volunteers-aitp.git volunteers
 cd volunteers
 
 # Create environment config
@@ -69,6 +69,13 @@ Update at minimum:
 - `SITE_NAME` — your organization's name
 - `SITE_URL` — the public URL (e.g. `http://volunteer.denverburners.org`)
 - `NGINX_PORT` — leave as 80 for production, or adjust if behind a reverse proxy
+- `REGISTER_INVITE` — the invite code people enter to register (while it's blank, nobody can register)
+- `APP_ENV=production` and `APP_DEBUG=false`
+- `APP_TIMEZONE` — your events' time zone (e.g. `America/New_York`)
+- Mail: `MAIL_DRIVER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `MAIL_FROM_ADDRESS` (an address on a domain your provider may send for)
+- `ADMIN_ALERT_EMAIL` — who gets new registration and shift signup alerts
+
+Leave `FORCE_HTTPS=false` for now; you'll switch it on once HTTPS works (section 7).
 
 ## 4. Build and Start
 
@@ -95,8 +102,8 @@ docker compose exec app php artisan key:generate
 # Run database migrations
 docker compose exec app php artisan migrate
 
-# Seed initial roles
-docker compose exec app php artisan db:seed
+# Create the built-in roles (do this before anyone registers)
+docker compose exec app php artisan db:seed --force
 
 # Build frontend assets
 docker compose exec app npm install
@@ -111,7 +118,7 @@ The site should now be accessible on port 80 (or whatever `NGINX_PORT` you confi
 curl -I http://localhost
 ```
 
-You should see a `200 OK` response. Visit the site in a browser to confirm everything is working, then register your first admin account.
+You should see a `200 OK` response. Visit the site in a browser to confirm everything is working, then register your first account: account #1 automatically becomes the admin.
 
 ## 7. Set Up HTTPS with Let's Encrypt
 
@@ -146,10 +153,11 @@ Or for multiple domains:
 SSL_DOMAINS=denverburners.playa.software,volunteer.denverburners.org
 ```
 
-Also update `SITE_URL` to use HTTPS:
+Also update `SITE_URL` to use HTTPS, and turn on `FORCE_HTTPS` so every link and redirect uses it:
 
 ```
 SITE_URL=https://denverburners.playa.software
+FORCE_HTTPS=true
 ```
 
 ### Issue Certificate and Enable HTTPS

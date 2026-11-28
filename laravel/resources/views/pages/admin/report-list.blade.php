@@ -63,7 +63,7 @@ foreach($events as $event)
                         [
                             'name' => 'user-search',
                             'label' => 'Search for a user',
-                            'placeholder' => 'rachel@apogaea.com',
+                            'placeholder' => 'volunteer@example.com',
                             'help' => 'You can search by user ID, username, or email'
                         ])
                     </div>

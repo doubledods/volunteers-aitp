@@ -55,7 +55,7 @@ return [
     // Set FORCE_HTTPS=false in .env on a dev copy served over plain http
     'force_https' => env('FORCE_HTTPS', true),
 
-    'timezone' => 'America/Denver',
+    'timezone' => env('APP_TIMEZONE', 'America/Denver'),
 
     /*
     |--------------------------------------------------------------------------

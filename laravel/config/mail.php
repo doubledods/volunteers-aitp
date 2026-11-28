@@ -28,7 +28,7 @@ return [
     |
     */
 
-    'host' => env('MAIL_HOST', 'smtp.sendgrid.net'),
+    'host' => env('MAIL_HOST', '127.0.0.1'),
 
     /*
     |--------------------------------------------------------------------------
@@ -54,7 +54,7 @@ return [
     |
     */
 
-    'from' => ['address' => env('MAIL_FROM_ADDRESS', 'noreply@volunteer.wetfish.net'), 'name' => env('MAIL_FROM_NAME', 'Volunteer Database')],
+    'from' => ['address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'), 'name' => env('MAIL_FROM_NAME', 'Volunteer Database')],
 
     /*
     |--------------------------------------------------------------------------
@@ -64,7 +64,9 @@ return [
     | For the admin-shift-alerts branch, update in .env
     |
     */
-    'admin_alert_email' => env('ADMIN_ALERT_EMAIL', 'info@animeinthepark.com'),
+    // Gets new registration, shift signup and shift release alerts.
+    // Unset = shift alerts off; registration alerts fall back to user #1.
+    'admin_alert_email' => env('ADMIN_ALERT_EMAIL'),
 
 
     /*

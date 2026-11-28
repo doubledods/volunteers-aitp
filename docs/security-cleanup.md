@@ -1,6 +1,6 @@
 # Post-upgrade fixes and security cleanup
 
-These are the changes made after the Laravel 13 / PHP 8.4 upgrade on the `modernize` branch. They come as four commits (four patches). This file covers what each one touched and why, plus the steps to deploy them.
+These are the changes made after the Laravel 13 / PHP 8.4 upgrade on the `modernize` branch. They come as five commits (five patches). This file covers what each one touched and why, plus the steps to deploy them.
 
 ---
 
@@ -148,6 +148,21 @@ docker compose exec app php artisan db:seed --force     # --force is required wh
 ```
 
 The other seeders (`EventSeeder`, `UserSeeder`, `ExampleSeeder`) still use `factory()`. They only generate sample data and aren't run by `db:seed`.
+
+## Patch 5: Ready for new installs and sharing
+
+**Why:** A brand-new install had a few traps, and some defaults belonged to this site specifically. If someone else installed the fork without setting everything, their volunteers' details would have been emailed to Anime in the Park, and their mail would have claimed to come from Wetfish.
+
+| File | Change | Why |
+|---|---|---|
+| `.env.example` | `FORCE_HTTPS=false`; new `APP_TIMEZONE`, `APP_DEBUG` and a commented mail block (`MAIL_HOST` … `ADMIN_ALERT_EMAIL`); example site name is now Anime in the Park's instead of Denver Burners | `FORCE_HTTPS=true` broke every plain-http install (forms and redirects pointed at `https://localhost`). The mail settings weren't documented anywhere. |
+| `laravel/config/mail.php` | Defaults: `MAIL_HOST` → `127.0.0.1` (was `smtp.sendgrid.net`), `MAIL_FROM_ADDRESS` → `hello@example.com` (was `noreply@volunteer.wetfish.net`), `ADMIN_ALERT_EMAIL` → unset (was `info@animeinthepark.com`) | Another install should never send mail as, or to, this site. With no alert address, the app already skips shift alerts and sends registration alerts to user #1. |
+| `laravel/config/app.php` | `'timezone' => env('APP_TIMEZONE', 'America/Denver')` | The time zone can be set per install; this site's default is unchanged. |
+| `laravel/resources/views/pages/admin/report-list.blade.php`, `pages/slot/view.blade.php` | Placeholder email `rachel@apogaea.com` → `volunteer@example.com` | A real person's address shouldn't appear as example text. |
+| `README.md` | Explains that this is Anime in the Park's fork; clone URL points here; setup covers the invite code, seeding before the first registration and `npm ci`; configuration table lists every setting; new "Using this for your own organization" section listing each branded file | So someone else can set it up and rebrand it without reading the code. |
+| `docs/production-setup.md` | Clones this fork; lists the settings to set; turns on `FORCE_HTTPS` with HTTPS; seeds with `--force` | Matches the new `.env.example` and the production setting. |
+
+**Before deploying to an existing server,** make sure `.env` sets `MAIL_HOST`, `MAIL_FROM_ADDRESS` and `ADMIN_ALERT_EMAIL` explicitly. If one is missing, the server was relying on the old default, so add it with the old value. Otherwise mail breaks or alerts quietly stop.
 
 ## Not changed (worth doing later)
 
