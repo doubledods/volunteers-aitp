@@ -4,7 +4,7 @@
         <tr>
             <th>ID</th>
             <th>Username</th>
-            <th>Burner name</th>
+            <th>{{ config('app.display_name_label') }}</th>
             <th>Email</th>
             <th>Shifts in event</th>
             <th>&nbsp;</th>

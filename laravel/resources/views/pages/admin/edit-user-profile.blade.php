@@ -51,8 +51,8 @@ use App\Helpers;
         @include('partials/form/text',
         [
             'name' => 'burner_name',
-            'label' => 'Burner Name',
-            'placeholder' => 'Users name on the Playa',
+            'label' => config('app.display_name_label'),
+            'placeholder' => 'Name they want to go by',
             'help' => "This name will be shown to other users when they sign up for a shift",
             'value' => Helpers::displayName($user)
         ])

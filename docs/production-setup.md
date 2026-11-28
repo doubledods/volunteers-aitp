@@ -74,6 +74,8 @@ Update at minimum:
 - `APP_TIMEZONE` — your events' time zone (e.g. `America/New_York`)
 - Mail: `MAIL_DRIVER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `MAIL_FROM_ADDRESS` (an address on a domain your provider may send for)
 - `ADMIN_ALERT_EMAIL` — who gets new registration and shift signup alerts
+- `DISPLAY_NAME_LABEL` — what to call the public name volunteers pick (e.g. `"Display Name"`, quoted because of the space; defaults to "Burner Name")
+- `EVENT_NOUN` — your word for the event in "See you at the convention!" (e.g. `convention`; defaults to `burn`)
 
 Leave `FORCE_HTTPS=false` for now; you'll switch it on once HTTPS works (section 7).
 
@@ -251,6 +253,13 @@ The containers are set to `restart: unless-stopped`, so they will come back auto
 ```sh
 cd ~/volunteers
 docker compose -f docker-compose.yml -f docker-compose.production.yml up -d
+```
+
+**After editing `.env`:** clear Laravel's config cache inside the app container so the change takes effect:
+
+```sh
+cd ~/volunteers
+docker compose exec app php artisan config:clear
 ```
 
 **Pull updates:**

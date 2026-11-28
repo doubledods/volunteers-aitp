@@ -58,7 +58,7 @@ use App\Helpers;
                     <th>End Time</th>
                     <th>Username</th>
                     <th>Real Name</th>
-                    <th>Playa Name</th>
+                    <th>{{ config('app.display_name_label') }}</th>
                     <th>Flake?</th>
                     <th>Awesome?</th>
                 </tr>

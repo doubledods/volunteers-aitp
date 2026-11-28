@@ -29,7 +29,7 @@ use App\Helpers;
         </div>
 
         <div class="row">
-            <div class="col-sm-2 title">Burner Name</div>
+            <div class="col-sm-2 title">{{ config('app.display_name_label') }}</div>
             <div class="col-sm-10 value">{{ Helpers::displayName($user, 'Not Provided') }}</div>
         </div>
 

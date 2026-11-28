@@ -230,4 +230,13 @@ return [
     'site_description' => env('SITE_DESCRIPTION', '[Site description goes here]'),
     'register_invite'  => env('REGISTER_INVITE'),
 
+    // Label shown wherever a user's chosen public name appears (profiles,
+    // rosters, shift pages, reports, emails). Title Case. The database
+    // column and API key stay `burner_name` whatever this says.
+    'display_name_label' => env('DISPLAY_NAME_LABEL', 'Burner Name'),
+
+    // What volunteers are told they'll see you at, as in "See you at the burn!".
+    // Lowercase, used mid-sentence.
+    'event_noun'         => env('EVENT_NOUN', 'burn'),
+
 ];

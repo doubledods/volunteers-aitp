@@ -110,7 +110,7 @@ else
                         </div>
 
                         <div class="row">
-                            <div class="col-sm-2 title">Burner Name</div>
+                            <div class="col-sm-2 title">{{ config('app.display_name_label') }}</div>
                             <div class="col-sm-10 value">{{ Helpers::displayName($slot->user, 'Not Provided') }}</div>
                         </div>
 
@@ -171,7 +171,7 @@ else
         @if((Auth::user()->hasRole('admin') || Auth::user()->hasRole('department-lead')) && $taken && $other)
         <p>
             Are you sure you want to remove this user for this shift?
-            By releasing {{$slot->user->data->burner_name}}, their slot will be available for other people to take.
+            By releasing {{ Helpers::displayName($slot->user) }}, their slot will be available for other people to take.
         </p>
         <button formaction="{{ $adminUrl }}" type="submit" class="btn btn-danger">Release Shift</button>
         @endif
@@ -210,7 +210,7 @@ else
                                 <th>ID</th>
                                 <th>User</th>
                                 <th>Real Name</th>
-                                <th>Burner Name</th>
+                                <th>{{ config('app.display_name_label') }}</th>
                                 <th>Email</th>
                                 <th>Assign to Shift?</th>
                             </tr>

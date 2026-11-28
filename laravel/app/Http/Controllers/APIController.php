@@ -23,7 +23,7 @@ class APIController extends Controller
      * user name,
      * email,
      * full name,
-     * burner name,
+     * burner_name (the user's display name),
      * phone number,
      * and permissions they currently have
      *

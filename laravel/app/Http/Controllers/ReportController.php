@@ -181,7 +181,7 @@ class ReportController extends Controller
             'user' => 'Username',
             'first_name' => 'First Name',
             'last_name' => 'Last Name',
-            'burner_name' => 'Playa Name',
+            'burner_name' => config('app.display_name_label'),
             'email' => 'Email',
             'day' => 'Day of the Week',
             'date' => 'Date',
@@ -268,7 +268,7 @@ class ReportController extends Controller
             'email' => 'Email',
             'first_name' => 'First Name',
             'last_name' => 'Last Name',
-            'burner_name' => 'Playa Name'
+            'burner_name' => config('app.display_name_label')
         ];
 
         $data = [];
@@ -299,7 +299,7 @@ class ReportController extends Controller
                         $name = $this->splitName($slot->user->data->full_name);
                         $row['first_name'] = $name['first'];
                         $row['last_name'] = $name['last'];
-                        $row['burner_name'] = $slot->user->data->burner_name;
+                        $row['burner_name'] = Helpers::displayName($slot->user);
                     }
                 }
 
@@ -319,7 +319,7 @@ class ReportController extends Controller
             'first_name' => 'First name',
             'user' => 'Username',
             'email'=> 'Email',
-            'burner_name' => 'Playa name',
+            'burner_name' => config('app.display_name_label'),
             'shifts' => 'Total number of shifts',
             'hours' => 'Total hours volunteered'
         ];

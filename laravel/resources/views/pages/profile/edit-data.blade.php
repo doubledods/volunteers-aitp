@@ -25,7 +25,7 @@ use App\Helpers;
         @include('partials/form/text',
         [
             'name' => 'burner_name',
-            'label' => 'Display Name',
+            'label' => config('app.display_name_label'),
             'placeholder' => 'Name you want to go by',
             'help' => "This name will be shown to other users when you sign up for a shift",
             'value' => Helpers::displayName($user)

@@ -94,7 +94,7 @@ class SlotController extends Controller
 
         if($this->eventHasPassed($slot))
         {
-            $request->session()->flash('error', 'This event is starting soon or has already started, you are no longer able to sign up for shifts online. See you at the burn!');
+            $request->session()->flash('error', 'This event is starting soon or has already started, you are no longer able to sign up for shifts online. See you at the ' . config('app.event_noun') . '!');
             return redirect()->back();
         }
 

@@ -6,7 +6,7 @@ class Helpers
 {
     /**
      * display name Helper
-     * Return a burner name or an empty string.
+     * Return the user's display name (stored as burner_name), falling back to their username.
      * If an alternative is given, it is used instead of the empty string.
      * If the alternative is a boolean false, it uses the users user name.
      * @param  User   $user         the user (non-null)
@@ -23,7 +23,7 @@ class Helpers
         // assume the display name will be the user name
         $display_name = $user->name;
 
-        // if there exists a burner name, use it as the display name instead.
+        // if there exists a display name (the burner_name field), use it as the display name instead.
         if (!is_null($user->data) && !is_null($user->data->burner_name))
         {
             if (trim($user->data->burner_name) !== "")

@@ -214,6 +214,53 @@ To production: it's a Dockerfile + frontend + nginx change, so it uses the full 
 
 **Click-through on dev:** every page should be styled. On a page with the time grid, hover the hours (highlight) and use the day and department filters. Edit a schedule and change the times (the preview grid should redraw). On the admin pages, change an upload or volunteer status (save/cancel buttons appear). Use the reports page options and the volunteer search. On a narrow window, open the hamburger menu. Submit a form twice quickly (the second click should do nothing). In the browser console there should be no errors, and the CSS/JS should load from `/build/assets/`.
 
+## Patch 8: Configurable name label and event word
+
+**Why:** The app came from a Burning Man–style event, so volunteers saw "Burner Name", "Playa Name", "Users name on the Playa" and "See you at the burn!", spelled several different ways. Our volunteers don't know those terms. Both words are now `.env` settings. Installs that don't set them keep the original wording.
+
+| File | Change | Why |
+|---|---|---|
+| `laravel/config/app.php`, `.env.example` | New `display_name_label` (`DISPLAY_NAME_LABEL`, default "Burner Name"; example "Display Name") and `event_noun` (`EVENT_NOUN`, default "burn"; example "convention") | One place to set each word. Read through `config()`, so they survive `config:cache`. |
+| Profile, admin user list/profile/edit, approvals table, printable department report, slot page (label and volunteer-search column), volunteer-details email | Label reads `config('app.display_name_label')` | Same word, same capitalization everywhere. The admin edit form's placeholder "Users name on the Playa" is now "Name they want to go by". |
+| `laravel/app/Http/Controllers/ReportController.php` | The three CSV headers ("Playa Name"/"Playa name") read the setting. The department report's name column now falls back to the username, like the other reports | The department report showed a blank when a volunteer hadn't set a name. |
+| `laravel/resources/views/pages/slot/view.blade.php` | "By releasing …" uses `Helpers::displayName()` | Same blank-name bug. |
+| `laravel/app/Http/Controllers/SlotController.php` | "See you at the burn!" → "See you at the " + `EVENT_NOUN` + "!" | Shown when online signup has closed. |
+| `laravel/tests/Feature/DisplayNameLabelTest.php` | New: the profile page shows the configured label, and an empty name falls back to the username | Built without `factory()`, so it runs on Laravel 13. |
+| `README.md`, `docs/field-guide.md`, `docs/production-setup.md` | Document both settings; the README's "Using this for your own organization" now has a table of every wording setting | So the next install can set them without reading the code. |
+
+**Not renamed:** the internal name `burner_name` (database column, model attribute, form field, CSV key, API response key, email variable, JavaScript template token). Renaming it would need a migration and would break the API for no visible gain. Comments in `Helpers.php` and `APIController.php` now say it holds the display name.
+
+**Not changed:** "Camp" wording (profile fields, "Most popular camps", the "Camp Name" CSV column) is also burner vocabulary. The README lists where it lives. It could get a setting the same way later.
+
+## Deploying patch 8
+
+It's a small view, controller and docs change: no Dockerfile, lock file, migration or frontend change.
+
+On dev:
+
+```sh
+git am display-name-label.patch
+```
+
+Add to `.env` (quote the label, it has a space):
+
+```
+DISPLAY_NAME_LABEL="Display Name"
+EVENT_NOUN=convention
+```
+
+Then:
+
+```sh
+dc exec app php artisan optimize:clear
+```
+
+**Click-through on dev:** your profile, profile edit, a slot page (as an admin: the release text and the volunteer search column), the admin user list, a user profile and its edit page, the Approvals page, the printable department report and each CSV report header. All should say "Display Name". As a volunteer, try to take a shift dated today or tomorrow to see "See you at the convention!". Check that `/v1/profile` still returns `burner_name`.
+
+To production: back up, then field guide 4.2 steps 1, 3, 5 and 6. Add the two lines to production's `.env` before step 5, or production will show "Burner Name" and "burn".
+
+**Rollback:** check out the previous commit and run `optimize:clear`. The extra `.env` lines are harmless with the old code.
+
 ## Not changed (worth doing later)
 
 - `/logout` is a GET request, so any page could log a user out with an image tag. Making it a POST form is a small template change.

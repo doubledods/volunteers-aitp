@@ -37,7 +37,7 @@
             <tr>
                 <th>Username</th>
                 <th>Full Name</th>
-                <th>Burner Name</th>
+                <th>{{ config('app.display_name_label') }}</th>
                 <th>Email</th>
                 <th>Roles</th>
                 <th>Date Registered</th>

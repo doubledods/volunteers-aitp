@@ -109,6 +109,8 @@ All configuration is done through the `.env` file in the project root (never com
 | `SITE_DESCRIPTION` | HTML description shown on the home page |
 | `SITE_URL` | **Required for email.** Public address used in links sent to volunteers, e.g. `https://volunteers.example.org` (no trailing slash) |
 | `REGISTER_INVITE` | Invite code required to register (blank = registration closed) |
+| `DISPLAY_NAME_LABEL` | What to call the public name volunteers choose, shown on profiles, rosters, shift pages, reports and emails (default: "Burner Name"; we use "Display Name") |
+| `EVENT_NOUN` | Your word for the event in "See you at the convention!", shown once online signup has closed. Lowercase (default: "burn"; we use "convention") |
 | `FORCE_HTTPS` | Force `https://` in links and redirects. `false` while serving plain http; `true` once HTTPS works (if unset: `true`) |
 | `APP_TIMEZONE` | Time zone for "today", the signup cutoff and upcoming events (default: `America/Denver`) |
 | `APP_ENV` / `APP_DEBUG` | `production` / `false` on a live server |
@@ -124,8 +126,8 @@ All configuration is done through the `.env` file in the project root (never com
 
 Rules that save a lot of head-scratching:
 
-- **Quote values with spaces:** `SITE_NAME="My Event Volunteers"`. One unquoted space stops the whole app from starting.
-- **After editing `.env`,** run `docker compose exec app php artisan optimize:clear`. Changes to `DB_*`, the ports or `UID`/`GID` also need `docker compose up -d --force-recreate`.
+- **Quote values with spaces:** `SITE_NAME="My Event Volunteers"`, `DISPLAY_NAME_LABEL="Display Name"`. One unquoted space stops the whole app from starting.
+- **After editing `.env`,** run `docker compose exec app php artisan optimize:clear` so the site picks up the new values (it clears Laravel's config cache; if you cache config on purpose, run `php artisan config:cache` again afterwards). Changes to `DB_*`, the ports or `UID`/`GID` also need `docker compose up -d --force-recreate`.
 - **Keep `MAIL_DRIVER=log` on a dev copy,** especially one restored from production data, or it will email real volunteers.
 - **Upload size:** volunteers can upload files up to 9 MB, but an nginx in front of the containers (as in the production setup) defaults to 1 MB. Set `client_max_body_size 10M;` there.
 
@@ -195,7 +197,7 @@ How the app behaves, so you don't have to rediscover it from the code. The [fiel
 - **Certification uploads:** PDF or images up to 9 MB, at most 5 pending per user, visible only to the uploader and admins. Approving one as approved-medical, -fire or -ranger grants that role and emails the volunteer; other approvals only email them.
 - **Department leads** can create and edit shifts and schedules, assign and release volunteers, and run reports. They can't create events or departments, or manage users.
 - **`banned` and `event-admin` do nothing.** No code checks them. To stop someone, delete the account or remove their roles.
-- **Public roster** (`/roster`, `/roster/<event-slug>` or `/roster/<event-id>`): no login, display names only (burner name, else username), never emails or real names, and hidden from search engines.
+- **Public roster** (`/roster`, `/roster/<event-slug>` or `/roster/<event-id>`): no login, display names only (display name, else username), never emails or real names, and hidden from search engines.
 - **Featured events:** after logging in, people go to the current or next featured event. Mark one Featured when events overlap.
 - **Cloning an event** (event page → Clone) copies its departments, shifts and schedules, moving every date by the same number of days.
 - **Email failures are quiet:** the action still succeeds, the user sees a small warning, and the error goes to `laravel/storage/logs`. Test mail with a password reset to yourself (one per user per day; links expire after 24 hours).
@@ -206,9 +208,21 @@ How the app behaves, so you don't have to rediscover it from the code. The [fiel
 
 The code is general-purpose, but this fork's text and images are Anime in the Park's. Here's everything to change.
 
-**Settings (`.env`):** `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_URL`, `APP_TIMEZONE`, the `MAIL_*` settings, `ADMIN_ALERT_EMAIL` and `REGISTER_INVITE`. See "Configuration" above.
+**Settings (`.env`):** these change without touching code. Details are in "Configuration" above.
 
-**Text and images:**
+| What you're changing | Setting |
+|---|---|
+| Your organization's name and home-page blurb | `SITE_NAME`, `SITE_DESCRIPTION` |
+| The address used in email links | `SITE_URL` |
+| What the public-name field is called ("Display Name", "Nickname", "Burner Name"…) | `DISPLAY_NAME_LABEL` |
+| Your word for the event ("convention", "festival", "event"…) in the signup-closed message | `EVENT_NOUN` |
+| Your time zone (signup cutoff, upcoming and past events) | `APP_TIMEZONE` |
+| Who gets admin alerts, and who emails come from | `ADMIN_ALERT_EMAIL`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`, the other `MAIL_*` settings |
+| Opening or closing registration | `REGISTER_INVITE` |
+
+If you leave `DISPLAY_NAME_LABEL` and `EVENT_NOUN` out, the app uses the original project's wording ("Burner Name", "See you at the burn!"). Internally the field is still called `burner_name` (database column, form field, CSV key, API response) whatever label you choose, so the API and old data keep working.
+
+**Text and images:** these are in the code. Change them in your own fork.
 
 | What | File |
 |---|---|
@@ -218,8 +232,7 @@ The code is general-purpose, but this fork's text and images are Anime in the Pa
 | Browser tab icon | `laravel/public/img/favicon.ico` |
 | Colors and theme | `laravel/resources/css/_general.scss` (the sections marked `aitp`); rebuild with `npm run build` |
 | Emails sent to volunteers | `laravel/resources/views/emails/` (for example, the shift confirmation mentions the event's ticketing page) |
-| "See you at the burn!" message when signups have closed | `laravel/app/Http/Controllers/SlotController.php` |
-| "Playa name" wording (burner-event term for a nickname) | `laravel/resources/views/pages/admin/edit-user-profile.blade.php`, `laravel/resources/views/pages/admin/report-departments-printable.blade.php` |
+| "Camp" wording (a burner-event term for a group volunteers belong to): profile fields, the "Most popular camps" report, the "Camp Name" CSV column | `laravel/resources/views/pages/profile/edit-data.blade.php`, `laravel/resources/views/pages/admin/edit-user-profile.blade.php`, `laravel/resources/views/pages/profile/view.blade.php`, `laravel/resources/views/pages/admin/user-profile.blade.php`, `laravel/resources/views/pages/admin/report-list.blade.php`, `laravel/app/Http/Controllers/ReportController.php` |
 | Example role name `aitp-2026` | `laravel/resources/views/pages/admin/roles.blade.php`, `laravel/resources/views/pages/admin/approvals.blade.php`, `laravel/app/Http/Controllers/RoleController.php` |
 
 **Roles:** the built-in roles (admin, volunteer, medical, fire, ranger…) are listed in `laravel/database/seeds/RoleSeeder.php` and `laravel/app/Http/Controllers/RoleController.php` (`BUILT_IN`). What each role may do is set in `laravel/app/Providers/AuthServiceProvider.php`. Approving an upload as "approved-medical", "approved-fire" or "approved-ranger" grants that role (`laravel/app/Http/Controllers/AdminController.php`). You can also add your own roles from the Roles page without touching code.
