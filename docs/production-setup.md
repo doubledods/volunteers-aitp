@@ -43,7 +43,7 @@ docker ps
 ## 3. Clone and Configure
 
 ```sh
-git clone https://github.com/doubledods/volunteers-aitp.git volunteers
+git clone --branch production https://github.com/doubledods/volunteers-aitp.git volunteers
 cd volunteers
 
 # Create environment config
