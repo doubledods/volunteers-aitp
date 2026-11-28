@@ -13,8 +13,6 @@ use App\Models\Shift;
 use App\Models\Slot;
 use App\Models\EventRole;
 
-use App\Events\EventChanged;
-
 class ShiftController extends Controller
 {
     public function __construct()

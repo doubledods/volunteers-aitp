@@ -14,8 +14,6 @@ use App\Models\Schedule;
 use App\Models\Slot;
 use App\Models\EventRole;
 
-use App\Events\EventChanged;
-
 class ScheduleController extends Controller
 {
     public function __construct()
@@ -108,7 +106,6 @@ class ScheduleController extends Controller
 
         // Generate slots based on schedule options
         Slot::generate($schedule);
-        event(new EventChanged($department->event, ['type' => 'schedule', 'status' => 'created']));
 
         $request->session()->flash('success', 'Your shift has been added to the schedule.');
         return redirect('/event/' . $department->event->id);
@@ -188,8 +185,6 @@ class ScheduleController extends Controller
             Slot::volunteersChanged($schedule, $originalVolunteers);
         }
 
-        event(new EventChanged($schedule->event, ['type' => 'schedule', 'status' => 'edited']));
-
         $request->session()->flash('success', 'Schedule schedule has been updated.');
         return redirect('/event/' . $schedule->event->id);
     }
@@ -207,8 +202,6 @@ class ScheduleController extends Controller
         $this->authorize('delete-schedule');
         $event = $schedule->department->event;
         $schedule->delete();
-
-        event(new EventChanged($event, ['type' => 'schedule', 'status' => 'deleted']));
 
         $request->session()->flash('success', 'Schedule has been deleted from the schedule.');
         return redirect('/event/' . $event->id);

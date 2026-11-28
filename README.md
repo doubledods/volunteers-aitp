@@ -82,7 +82,6 @@ docker compose exec app php artisan migrate
 docker compose exec app php artisan db:seed
 
 # Build frontend assets
-docker compose exec app cp resources/js/config.example.js resources/js/config.js
 docker compose exec app npm install
 docker compose exec app npm run build
 ```
@@ -150,15 +149,6 @@ docker compose exec app php artisan migrate
 ```
 
 Existing logins are invalidated by the Laravel 13 upgrade, so everyone will need to log in again once.
-
-## Websockets (Optional)
-
-For real-time updates when shifts are taken or departments change:
-
-1. Install and configure `redis` as the broadcast driver in `.env` (Laravel now uses the `phpredis` extension, which the Docker image does not include yet)
-2. Set `WEBSOCKETS_ENABLED=true` in `.env`
-3. Run `npm install` in the `node/` directory
-4. Run `node websocket-server.js` in the `node/` directory (use `pm2` or `screen` to keep it running)
 
 ## Further Documentation
 

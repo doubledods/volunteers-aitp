@@ -1,6 +1,6 @@
 # Post-upgrade fixes and security cleanup
 
-These are the changes made after the Laravel 13 / PHP 8.4 upgrade on the `modernize` branch. They come as two commits (two patches). This file covers what each one touched and why, plus the steps to deploy them.
+These are the changes made after the Laravel 13 / PHP 8.4 upgrade on the `modernize` branch. They come as three commits (three patches). This file covers what each one touched and why, plus the steps to deploy them.
 
 ---
 
@@ -98,8 +98,47 @@ Everyone will be logged out once (the Laravel 13 upgrade already causes this).
 - Log in, log out, then press the browser's Back button and reload. You should not be logged in.
 - Request a password reset, use the link to change the password, then open the same link again. It should say the code is invalid.
 
+## Patch 3: Websockets removed
+
+**Why:** The live-update feature (shift changes appearing on other people's screens without a refresh) was never running on this install. It needed a Redis server, the `phpredis` extension, port 6001 and a separate Node process, and the Docker setup has none of these. What was left was a 2015-era socket.io server nobody had run against the new Laravel, plus code paths that could only cause trouble. For example, if `BROADCAST_DRIVER` was ever missing from `.env`, Laravel would fall back to Pusher (not installed), and taking a shift would throw an error. Removing it means less old code to patch and one fewer thing that can break. Git history keeps all of it, and Laravel Reverb is the modern option if live updates are ever wanted.
+
+| File | Change | Why |
+|---|---|---|
+| `node/` (whole folder) | Deleted | The websocket server: socket.io 1.3 and ioredis 1.x from 2015, never wired into Docker. |
+| `laravel/resources/js/websockets.js`, `laravel/resources/js/config.example.js` | Deleted | The browser-side socket.io client and its config. That config file had no other use. |
+| `laravel/resources/app.js`, `laravel/resources/app_nosockets.js` | The websocket entry was deleted; `app_nosockets.js` was renamed to `app.js` | Only one build entry is needed now. The contents are unchanged (CSS plus the normal JS). |
+| `laravel/webpack.config.js` | Removed the `WEBSOCKETS_ENABLED` switch and the `dotenv` loading | That switch was the only reason webpack read `.env`. It always builds `resources/app.js` now. |
+| `laravel/package.json`, `laravel/package-lock.json` | Removed `socket.io-client` and `dotenv` | 23 packages fewer in `node_modules`. Nothing else was upgraded; the lock file was edited with `npm uninstall --package-lock-only`. |
+| `laravel/app/Events/EventChanged.php` | Deleted, along with its 8 `event(...)` calls and 4 imports in the Department, Event, Schedule and Shift controllers | It had no listeners; its only job was to push updates to websockets. |
+| `laravel/app/Events/SlotChanged.php` | No longer `implements ShouldBroadcast`; removed `broadcastOn()` and `broadcastAs()` | The shift emails still work, because they're normal listeners on this event. It just isn't sent to a broadcaster any more. |
+| `laravel/app/Events/FileChanged.php`, `FileUploaded.php`, `ForgotPassword.php` | Removed the unused `ShouldBroadcast` import | Leftover import; these never broadcast. |
+| `laravel/config/broadcasting.php`, `.env.example` | Default driver `pusher` → `null`; added a `null` connection; example uses `BROADCAST_DRIVER=null` | Nothing broadcasts now, but if something ever does, a missing setting won't point at a package that isn't installed. |
+| `laravel/resources/views/pages/about.blade.php` | Removed the "Websockets" section | It told visitors shift changes appear live, which wasn't true. |
+| `README.md`, `docs/production-setup.md` | Removed the "Websockets (Optional)" section and the `cp resources/js/config.example.js ...` setup step | That file no longer exists. |
+| `.gitignore` | Removed the `config.js` entry | It only covered the websocket config files. |
+
+**Checked:** All the JavaScript still compiles with webpack. A full build here failed on the Sass step, but the unchanged code fails the same way, because this sandbox has Node 22 instead of your Node 16. It's worth running `npm run build` on dev to confirm.
+
+## Deploying patch 3
+
+```sh
+git am websockets-removal.patch
+
+# Remove leftover untracked files from the old setup, if they exist
+rm -rf node
+rm -f laravel/resources/js/config.js
+
+# Reinstall frontend packages (drops socket.io) and rebuild the assets
+docker compose exec app npm ci
+docker compose exec app npm run build
+```
+
+Optionally, set `BROADCAST_DRIVER=null` in `.env`. Nothing uses broadcasting any more, so the current value doesn't matter.
+
+Test: open an event page and check that the browser console shows no errors. Take and release a shift, and check that the confirmation and admin emails still go out. Create, edit and delete a department and a schedule.
+
 ## Not changed (worth doing later)
 
 - `/logout` is a GET request, so any page could log a user out with an image tag. Making it a POST form is a small template change.
 - Event images (`public/files/event/`) are meant to be public, so they stay where they are. The image upload still has no file-type check; add an `image|max:` rule in `EventRequest` (only admins can create events).
-- The Node 16 / Dockerfile modernization, and the broken factories, seeders and `phpunit.xml`, from the review.
+- The Node 16 / Dockerfile modernization (best done together with the planned move to Vite), and the broken factories, seeders and `phpunit.xml`, from the review.

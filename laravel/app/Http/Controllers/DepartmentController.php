@@ -10,8 +10,6 @@ use App\Http\Requests\DepartmentRequest;
 use App\Models\Department;
 use App\Models\Event;
 
-use App\Events\EventChanged;
-
 class DepartmentController extends Controller
 {
     public function __construct()
@@ -44,8 +42,6 @@ class DepartmentController extends Controller
         $department->event_id = $input['event_id'];
         $department->save();
         $department->update($input);
-        
-        event(new EventChanged($department->event, ['type' => 'department', 'status' => 'created']));
 
         $request->session()->flash('success', 'Your department has been created.');
         return redirect('/event/' . $department->event->id . '/departments');
@@ -66,8 +62,6 @@ class DepartmentController extends Controller
 
         $department->update($input);
 
-        event(new EventChanged($department->event, ['type' => 'department', 'status' => 'edited']));
-
         $request->session()->flash('success', 'Department has been updated.');
         return redirect('/event/' . $department->event->id . '/departments');
     }
@@ -85,8 +79,6 @@ class DepartmentController extends Controller
         $this->authorize('delete-department');
         $event = $department->event;
         $department->delete();
-
-        event(new EventChanged($event, ['type' => 'department', 'status' => 'deleted']));
 
         $request->session()->flash('success', 'Department has been deleted.');
         return redirect('/event/' . $department->event->id . '/departments');

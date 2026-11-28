@@ -1,21 +1,11 @@
-require('dotenv').config();
 const path = require('path');
 const webpack = require('webpack');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
-// I don't really like doing it this way but it works for a limited number
-// of configuration options.
-const socketsEnabled = process.env.WEBSOCKETS_ENABLED &&
-process.env.WEBSOCKETS_ENABLED != ('false' || '0');
-
-const appEntry = socketsEnabled ?
-'./resources/app.js' :
-'./resources/app_nosockets.js';
-
 module.exports = {
     entry:
     {
-        main: appEntry
+        main: './resources/app.js'
     },
     output:
     {

@@ -99,7 +99,6 @@ docker compose exec app php artisan migrate
 docker compose exec app php artisan db:seed
 
 # Build frontend assets
-docker compose exec app cp resources/js/config.example.js resources/js/config.js
 docker compose exec app npm install
 docker compose exec app npm run build
 ```

@@ -14,7 +14,6 @@ use App\Models\Schedule;
 use App\Models\Slot;
 use App\Models\EventRole;
 
-use App\Events\EventChanged;
 use Carbon\Carbon;
 
 class EventController extends Controller
@@ -141,7 +140,6 @@ class EventController extends Controller
         }
 
         $event->save();
-        event(new EventChanged($event, ['type' => 'event', 'status' => 'edited']));
 
         $request->session()->flash('success', 'Event has been updated.');
         return redirect('/event/' . $event->id);
@@ -159,8 +157,6 @@ class EventController extends Controller
     {
 
         $this->authorize('delete-event');
-
-        event(new EventChanged($event, ['type' => 'event', 'status' => 'deleted']));
 
         $event->delete();
 

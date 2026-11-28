@@ -58,13 +58,6 @@
         Instead of being locked into a rigid table, this lets administrators create longer shifts for leads and shorter shifts for miscellaneous jobs.
     </p>
 
-    <h3>Websockets</h3>
-
-    <p>
-        Portions of this website use websockets, a modern web technology that allows real-time communication between the server and users.
-        When someone signs up for a shift, all other users on the event page will see the changes immediately without needing to refresh.
-    </p>
-
     <hr>
     
     <h2>Plans for the Future</h2>
