@@ -1,6 +1,6 @@
 # Post-upgrade fixes and security cleanup
 
-These are the changes made after the Laravel 13 / PHP 8.4 upgrade on the `modernize` branch. They come as three commits (three patches). This file covers what each one touched and why, plus the steps to deploy them.
+These are the changes made after the Laravel 13 / PHP 8.4 upgrade on the `modernize` branch. They come as four commits (four patches). This file covers what each one touched and why, plus the steps to deploy them.
 
 ---
 
@@ -136,6 +136,18 @@ docker compose exec app npm run build
 Optionally, set `BROADCAST_DRIVER=null` in `.env`. Nothing uses broadcasting any more, so the current value doesn't matter.
 
 Test: open an event page and check that the browser console shows no errors. Take and release a shift, and check that the confirmation and admin emails still go out. Create, edit and delete a department and a schedule.
+
+## Patch 4: Role seeder fixed
+
+**Problem:** `php artisan db:seed` crashed on the first role, because `database/seeds/RoleSeeder.php` used the `factory()` helper, which was removed in Laravel 8. On a brand-new, empty database that means no roles get created. Registration then fails silently: the first account doesn't become admin, and new users get no role. Existing databases (production, dev, restores from a backup) already have their roles and were never affected.
+
+**What changed (`laravel/database/seeds/RoleSeeder.php`):** each built-in role is created with `Role::firstOrCreate()`, which only adds roles that are missing. The seeder is now safe to run on any database, as often as you like, including production:
+
+```sh
+docker compose exec app php artisan db:seed --force     # --force is required when APP_ENV=production
+```
+
+The other seeders (`EventSeeder`, `UserSeeder`, `ExampleSeeder`) still use `factory()`. They only generate sample data and aren't run by `db:seed`.
 
 ## Not changed (worth doing later)
 

@@ -27,31 +27,16 @@ class RoleSeeder extends Seeder
      */
     public function run()
     {
+        // firstOrCreate only adds roles that are missing, so this is safe to
+        // run on any database, including production, as often as you like.
+        // (The old version used the factory() helper, removed in Laravel 8.)
         foreach ($this->roles as $name)
         {
-            try
-            {
-                factory(Role::class)->create([
-                    'name' => $name,
-                ]);
+            $role = Role::firstOrCreate(['name' => $name]);
 
-                dump("New role created: {$name}");
-            }
-            catch (Exception $exception)
-            {
-                // Get the MySQL error number
-                $error = $exception->getPrevious()->errorInfo[1];
-
-                // Duplicate?
-                if ($error == 1062)
-                {
-                    dump("Role already exists: {$name}");
-                }
-                else
-                {
-                    dump("MySQL Error!", $exception);
-                }
-            }
+            $this->command->info($role->wasRecentlyCreated
+                ? "New role created: {$name}"
+                : "Role already exists: {$name}");
         }
     }
 }
