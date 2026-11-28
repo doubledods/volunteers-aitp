@@ -164,8 +164,59 @@ The other seeders (`EventSeeder`, `UserSeeder`, `ExampleSeeder`) still use `fact
 
 **Before deploying to an existing server,** make sure `.env` sets `MAIL_HOST`, `MAIL_FROM_ADDRESS` and `ADMIN_ALERT_EMAIL` explicitly. If one is missing, the server was relying on the old default, so add it with the old value. Otherwise mail breaks or alerts quietly stop.
 
+## Patch 6: Frontend build moved to Vite
+
+**Why:** The CSS/JS were built with webpack 5.1 on Node 16, which stopped getting security fixes in September 2023. Several of the build packages were from 2017–2020 (`babel-core` 6, `ejs-loader`), and `npm audit` listed a long tail of findings. The build now uses Vite 8 on Node 24 LTS (supported until April 2028), and `npm audit` reports 0 vulnerabilities. The lock file went from 881 packages to 66. Visitors see the same pages. The only visible difference is that browsers now always fetch the new CSS/JS after a deploy, instead of sometimes keeping a stale cached copy.
+
+| File | Change | Why |
+|---|---|---|
+| `Dockerfile` | Node 16 (bullseye) → Node 24 (trixie, the same Debian as `php:8.4-fpm`); copies only `node` and `npm` instead of all of the Node image's `/usr/local`; installs `libstdc++6`, which `node` needs | Node 16 is end-of-life, and Vite 8 needs Node 20.19+. Matching the Debian release keeps the copied binary's libraries compatible. |
+| `laravel/webpack.config.js`, `laravel/webpack.dev.config.js` | Deleted; replaced by `laravel/vite.config.js` | Vite with Laravel's own plugin (`laravel-vite-plugin`). Builds `resources/css/main.scss` and `resources/app.js`. |
+| `laravel/package.json`, `laravel/package-lock.json` | Now only `vite`, `laravel-vite-plugin`, `sass` and `lodash-es`; `"type": "module"`. `npm run build` = `vite build`; `npm run dev` = rebuild on every save, with source maps | Removed babel, webpack, the loaders, `ejs-loader`, `bootstrap-sass` (never imported; Bootstrap comes from `public/css/bootstrap.min.css`), `ajv`, `estraverse`, `path` and `wetfish-basic` (see below). |
+| `laravel/resources/views/app.blade.php` | `<link href="/css/main.css">` and `<script src="/js/bundle.js">` → `@vite([...])` | Vite writes hashed file names (for example `public/build/assets/app-DVY7eIbL.js`) and a `manifest.json`. `@vite` reads the manifest, so a new build always gets a new URL. The script is now `type="module"`, which runs after the page is parsed, before the "ready" event the scripts wait for. |
+| `laravel/resources/app.js`, `resources/js/**/*.js` | `require(...)` / `module.exports` → `import` / `export`. The preview template is imported as text and compiled with lodash's `template()`, which is what `ejs-loader` did | Vite only bundles ES modules from the app's own code. There are no other code changes. |
+| `laravel/resources/js/vendor/wetfish-basic.js` | New: the `$` library (Wetfish Basic 0.7.11, MIT), copied from npm with `public`/`private` renamed to `basic`/`internal` | The published file can't be bundled as an ES module: `public` and `private` are reserved words there. The package was last released in 2022. The header lists every change; the only behaviour fix is that `toggle()` no longer calls a global `$` that only existed in the browser-script build. |
+| `laravel/resources/templates/grid_times.html.tpl` | Deleted | Unused (its whole content was `hi?`). |
+| `laravel/resources/css/main.scss` | `@import` → `@use` | `@import` is deprecated and will be removed in Dart Sass 3. The compiled CSS is byte-for-byte the same (checked). |
+| `docker/nginx/default.conf`, `docker/nginx/production.conf.template` | `/build/assets/` is cached for a year (`immutable`) | Safe because every changed file gets a new name. |
+| `laravel/.gitignore`, `laravel/public/js/bundle.js.LICENSE.txt` | Ignore `public/build` and `public/hot`; deleted the stray webpack licence file | Built files stay out of git, as before. |
+| `README.md`, `docs/production-setup.md` | Node 24; `npm ci` instead of `npm install` | `npm ci` installs exactly what's in the lock file. |
+
+**Checked:** `npm ci && npm run build` succeeds with no warnings. The built JavaScript was run in a simulated browser: the menu, upload-status presets and the schedule preview grid (template, slot times, hour labels) work, with no errors. Laravel 13's `@vite` was rendered against the real manifest and produces the right `<link>` and `<script type="module">` tags. Not checked here: building the Docker image (Docker Hub isn't reachable from where this was written). `dc build app` prints the Node and npm versions at the end; if `node` fails to start there, that's the step to look at.
+
+**If the site shows "Vite manifest not found":** the build hasn't run on that server. Run `npm ci && npm run build` in the app container. This replaces the old "page has no styling" symptom, but it shows a 500 error instead of an unstyled page.
+
+**Don't run `npx vite` (the dev server) on the server.** It writes `public/hot`, which makes every page load its CSS/JS from `localhost:5173`. If that happens, `rm laravel/public/hot`. Use `npm run dev` (watch mode) for live rebuilding instead.
+
+## Deploying patch 6
+
+On dev:
+
+```sh
+git am vite.patch
+
+dc build app && dc up -d --force-recreate app     # Node 24 (Dockerfile changed)
+dc exec app node --version                        # v24.x
+
+dc exec app npm ci                                 # replaces webpack's packages in the node_modules volume
+dc exec app npm run build                          # writes public/build/
+
+# Old webpack output (untracked and ignored by git, so it won't go away on its own)
+rm -f laravel/public/css/main.css laravel/public/js/bundle.js
+
+dc exec app php artisan optimize:clear            # cached Blade views still point to /js/bundle.js
+dc up -d --force-recreate nginx                   # new cache rule in default.conf
+```
+
+To production: it's a Dockerfile + frontend + nginx change, so it uses the full deploy (field guide 4.2): build the image, then the same `npm ci`, `npm run build` and `rm` of the old files before reopening. Run `npm run build` **before** reopening the site: without `public/build/manifest.json`, every page returns a 500 error.
+
+**Rollback:** check out the previous commit, rebuild the image (Node 16 again), `npm ci`, `npm run build`, `optimize:clear`. Nothing in the database changes.
+
+**Click-through on dev:** every page should be styled. On a page with the time grid, hover the hours (highlight) and use the day and department filters. Edit a schedule and change the times (the preview grid should redraw). On the admin pages, change an upload or volunteer status (save/cancel buttons appear). Use the reports page options and the volunteer search. On a narrow window, open the hamburger menu. Submit a form twice quickly (the second click should do nothing). In the browser console there should be no errors, and the CSS/JS should load from `/build/assets/`.
+
 ## Not changed (worth doing later)
 
 - `/logout` is a GET request, so any page could log a user out with an image tag. Making it a POST form is a small template change.
 - Event images (`public/files/event/`) are meant to be public, so they stay where they are. The image upload still has no file-type check; add an `image|max:` rule in `EventRequest` (only admins can create events).
-- The Node 16 / Dockerfile modernization (best done together with the planned move to Vite), and the broken factories, seeders and `phpunit.xml`, from the review.
+- The broken factories, seeders and `phpunit.xml`, from the review.
+- `npm audit` is clean now, so it's worth adding to the monthly `composer audit` routine.

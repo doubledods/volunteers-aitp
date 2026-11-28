@@ -32,7 +32,7 @@ Bringing the project up to current standards while keeping it stable for existin
 - [x] Dynamic UID/GID configuration for portable deployments
 - [x] Nginx security hardening (restricted PHP execution)
 - [x] Upgrade from Laravel 5.6 to Laravel 13
-- [ ] Upgrade frontend build tooling (webpack to Vite)
+- [x] Upgrade frontend build tooling (webpack to Vite, Node 24)
 - [x] Update PHP from 7.4 to 8.4
 
 ### Phase 2: Multi-Event Platform
@@ -121,7 +121,7 @@ The project runs three containers:
 
 | Container | Image | Purpose |
 |---|---|---|
-| voldb-app | PHP 8.4-FPM + Node 16 | Runs the Laravel application |
+| voldb-app | PHP 8.4-FPM + Node 24 | Runs the Laravel application (Node is only used to build the CSS/JS) |
 | voldb-nginx | nginx:alpine | Serves web requests, proxies PHP to the app container |
 | voldb-db | MariaDB 10.11 | Database |
 

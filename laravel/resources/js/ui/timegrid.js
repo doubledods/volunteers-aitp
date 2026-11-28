@@ -1,5 +1,5 @@
-var $ = require('wetfish-basic');
-const Highlight = require('./highlight');
+import $ from '../vendor/wetfish-basic.js';
+import Highlight from './highlight.js';
 
 // Convert "HH:MM" or "HH:MM:SS" into seconds since midnight
 function timeToSeconds(time)
@@ -106,6 +106,4 @@ function calculateSlotSizes()
     }
 }
 
-module.exports = {
-    calculateSlotSizes
-}
+export { calculateSlotSizes };

@@ -69,4 +69,4 @@ Highlight.prototype.check = function()
     }
 }
 
-module.exports = Highlight;
+export default Highlight;

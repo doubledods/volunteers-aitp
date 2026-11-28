@@ -1,4 +1,4 @@
-var $ = require('wetfish-basic');
+import $ from '../vendor/wetfish-basic.js';
 
 $(document).ready(function()
 {

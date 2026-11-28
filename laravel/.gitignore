@@ -5,3 +5,5 @@ Homestead.json
 .env
 /public/files
 .env.testing
+/public/build
+/public/hot

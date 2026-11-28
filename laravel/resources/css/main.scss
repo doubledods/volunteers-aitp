@@ -1,7 +1,7 @@
-@import 'general';
-@import 'admin';
-@import 'pages/event';
-@import 'pages/timegrid';
-@import 'partials/timegrid';
-@import 'pages/profile';
-@import 'pages/reports';
+@use 'general';
+@use 'admin';
+@use 'pages/event';
+@use 'pages/timegrid';
+@use 'partials/timegrid' as partial-timegrid;
+@use 'pages/profile';
+@use 'pages/reports';

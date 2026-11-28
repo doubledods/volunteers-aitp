@@ -1,10 +1,11 @@
-const _ = require('lodash');
-const $ = require('wetfish-basic');
-const Highlight = require('./highlight');
-const timegrid = require('./timegrid');
+import { padStart, template } from 'lodash-es';
+import $ from '../vendor/wetfish-basic.js';
+import Highlight from './highlight.js';
+import * as timegrid from './timegrid.js';
 
-//let test = require('./test.html.tpl');
-let grid = require('../../templates/grid.html.tpl');
+// The shift preview template is a lodash template; it's compiled once when the page loads.
+import gridSource from '../../templates/grid.html.tpl?raw';
+const grid = template(gridSource);
 let previewContainer = null;
 
 $(document).ready(function()
@@ -273,7 +274,7 @@ function formatTime(seconds)
     const minutes = Math.floor(seconds / 60);
     seconds = Math.round(seconds - (minutes * 60));
     //const ampm = (hours < 12)?' AM':' PM';
-    return `${_.padStart(hours, 2, '0')}:${_.padStart(minutes,2,'0')}:${_.padStart(seconds,2,'0')}`;
+    return `${padStart(hours, 2, '0')}:${padStart(minutes,2,'0')}:${padStart(seconds,2,'0')}`;
 }
 
 function decorateTime(time)
@@ -285,7 +286,7 @@ function decorateTime(time)
     const ampm = (hours % 24 >= 12) ? 'pm':'am';
     hours = hours % 12;
     hours = hours || 12;
-    return `${hours.toString()}:${_.padStart(minutes,2,'0')} ${ampm}`;
+    return `${hours.toString()}:${padStart(minutes,2,'0')} ${ampm}`;
 }
 
 // Format an hour of the day (0-24) the same way the event page does, e.g. "12 am", "6 pm"

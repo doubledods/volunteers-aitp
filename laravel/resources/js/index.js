@@ -1,12 +1,12 @@
-require('./ui/menu');
-require('./ui/roles');
-require('./ui/schedule');
-require('./ui/timegrid');
-require('./ui/timegrid-settings');
-require('./ui/reports');
-require('./ui/filter');
-require('./ui/preview');
-require('./ui/tooltips');
-require('./ui/userSearch');
-require('./admin');
-require('./ui/preventDoubleSubmit');   // added this
+import './ui/menu.js';
+import './ui/roles.js';
+import './ui/schedule.js';
+import './ui/timegrid.js';
+import './ui/timegrid-settings.js';
+import './ui/reports.js';
+import './ui/filter.js';
+import './ui/preview.js';
+import './ui/tooltips.js';
+import './ui/userSearch.js';
+import './admin.js';
+import './ui/preventDoubleSubmit.js';
