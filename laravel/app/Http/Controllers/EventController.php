@@ -190,15 +190,18 @@ class EventController extends Controller
         $newStartDate = new Carbon($request->input('start_date'));
         $departments = $event->departments;
 
-        // Find the difference of the start dates
-        $difference = (int) $startDate->diffInSeconds($newStartDate);
+        // Find the difference of the start dates in whole days.
+        // Days (not seconds) so a date on the other side of a daylight saving
+        // change doesn't land at 23:00 the day before. Carbon 3 returns a signed
+        // float, so cloning to an earlier date shifts dates backward.
+        $difference = (int) round($startDate->diffInDays($newStartDate));
 
         // Create new event from old event data
         $newEvent = Event::create([
             'name' => $event->name,
             'description' => $event->description,
-            'start_date' => $startDate->addSeconds($difference)->format('Y-m-d'),
-            'end_date' => $endDate->addSeconds($difference)->format('Y-m-d'),
+            'start_date' => $startDate->addDays($difference)->format('Y-m-d'),
+            'end_date' => $endDate->addDays($difference)->format('Y-m-d'),
             'custom_timegrid' => $event->custom_timegrid,
             'timegrid_start_hour' => $event->timegrid_start_hour,
             'timegrid_end_hour' => $event->timegrid_end_hour,
@@ -279,14 +282,14 @@ class EventController extends Controller
                         foreach($newDates as $index => $date)
                         {
                             $newDate = new Carbon($date);
-                            $newDates[$index] = $newDate->addSeconds($difference)->format('Y-m-d');
+                            $newDates[$index] = $newDate->addDays($difference)->format('Y-m-d');
                         }
 
                         $newSchedule = Schedule::create([
                             'department_id' => $newDepartment->id,
                             'shift_id' => $newShift->id,
-                            'start_date' => $newStartDate->addSeconds($difference)->format('Y-m-d'),
-                            'end_date' => $newEndDate->addSeconds($difference)->format('Y-m-d'),
+                            'start_date' => $newStartDate->addDays($difference)->format('Y-m-d'),
+                            'end_date' => $newEndDate->addDays($difference)->format('Y-m-d'),
                             'start_time' => $schedule->start_time,
                             'end_time' => $schedule->end_time,
                             'duration' => $schedule->duration,

@@ -26,7 +26,7 @@ class SlotChanged extends Event implements ShouldBroadcast
      *
      * @return void
      */
-    public function __construct(Slot $slot, $change, User $volunteer = null)
+    public function __construct(Slot $slot, $change, ?User $volunteer = null)
     {
         $this->slot = $slot;
         $this->change = $change;

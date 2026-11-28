@@ -29,9 +29,9 @@ Bringing the project up to current standards while keeping it stable for existin
 - [x] Upgraded to Node 16 and Composer 2
 - [x] Dynamic UID/GID configuration for portable deployments
 - [x] Nginx security hardening (restricted PHP execution)
-- [ ] Upgrade from Laravel 5.6 to the latest Laravel release
+- [x] Upgrade from Laravel 5.6 to Laravel 13
 - [ ] Upgrade frontend build tooling (webpack to Vite)
-- [ ] Update PHP from 7.4 to current supported version
+- [x] Update PHP from 7.4 to 8.4
 
 ### Phase 2: Multi-Event Platform
 
@@ -98,6 +98,8 @@ All configuration is done through the `.env` file. Key settings:
 | `SITE_NAME` | Displayed on the home page and in emails |
 | `SITE_DESCRIPTION` | HTML description shown on the home page |
 | `SITE_URL` | Used in email links sent to volunteers |
+| `REGISTER_INVITE` | Invite code required to register (blank = registration closed) |
+| `FORCE_HTTPS` | Force `https://` URLs (default: true; set `false` for plain-http dev) |
 | `NGINX_PORT` | Host port for the web server (default: 80) |
 | `DB_PORT` | Host port for MariaDB (default: 3306) |
 | `DB_PASSWORD` | Database password — change this from the default |
@@ -109,7 +111,7 @@ The project runs three containers:
 
 | Container | Image | Purpose |
 |---|---|---|
-| voldb-app | PHP 7.4-FPM + Node 16 | Runs the Laravel application |
+| voldb-app | PHP 8.4-FPM + Node 16 | Runs the Laravel application |
 | voldb-nginx | nginx:alpine | Serves web requests, proxies PHP to the app container |
 | voldb-db | MariaDB 10.11 | Database |
 
@@ -135,11 +137,25 @@ docker compose down
 docker compose down -v
 ```
 
+### Upgrading an existing install
+
+`vendor` and `node_modules` live in named Docker volumes, so rebuilding the image does not refresh them. After pulling a version with new PHP dependencies (such as the Laravel 13 upgrade), run:
+
+```sh
+docker compose build
+docker compose up -d
+docker compose exec app composer install
+docker compose exec app php artisan optimize:clear
+docker compose exec app php artisan migrate
+```
+
+Existing logins are invalidated by the Laravel 13 upgrade, so everyone will need to log in again once.
+
 ## Websockets (Optional)
 
 For real-time updates when shifts are taken or departments change:
 
-1. Install and configure `redis` as the broadcast driver in `.env`
+1. Install and configure `redis` as the broadcast driver in `.env` (Laravel now uses the `phpredis` extension, which the Docker image does not include yet)
 2. Set `WEBSOCKETS_ENABLED=true` in `.env`
 3. Run `npm install` in the `node/` directory
 4. Run `node websocket-server.js` in the `node/` directory (use `pm2` or `screen` to keep it running)
