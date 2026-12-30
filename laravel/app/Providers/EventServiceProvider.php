@@ -20,6 +20,11 @@ class EventServiceProvider extends ServiceProvider
             'App\Listeners\SendAdminWelcome',
         ],
 
+        'App\Events\AccountChanged' =>
+        [
+            'App\Listeners\SendAdminAccountChanged',
+        ],
+
         'App\Events\FileUploaded' =>
         [
             'App\Listeners\SendAdminFileUploaded',

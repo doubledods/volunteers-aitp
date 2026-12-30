@@ -335,7 +335,7 @@ Laravel releases a new major version every year with two years of security fixes
 ### 5.1 Before each event
 
 - [ ] **Registration open?** `REGISTER_INVITE` is set in `.env`, and you've shared the invite code. If it's blank, nobody can register (this is a feature: clearing it closes registration).
-- [ ] **Alerts going to the right person?** `ADMIN_ALERT_EMAIL` is set. It gets new registrations, shift signups and shift releases. If it isn't set, shift alerts are off and registration alerts go to user #1.
+- [ ] **Alerts going to the right person?** `ADMIN_ALERT_EMAIL` is set. It gets new registrations, shift signups, shift releases, and username or email changes. If it isn't set, shift alerts are off and the rest go to user #1.
 - [ ] **Email actually sends.** Do a password reset to yourself and check spam too. `MAIL_FROM_ADDRESS` should be an address on a domain your mail provider is allowed to send for. If it isn't set, mail goes out as the placeholder `hello@example.com` and will likely land in spam or bounce.
 - [ ] **Labels right?** `DISPLAY_NAME_LABEL` is set to what your volunteers will understand, and `EVENT_NOUN` to your word for the event (it appears in "See you at the convention!" once online signup closes).
 - [ ] **Links in emails are right.** `SITE_URL` starts with `https://` and has no trailing slash (emails build links like `SITE_URL/slot/123/view`).

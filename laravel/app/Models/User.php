@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Events\AccountChanged;
 use Illuminate\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\Access\Authorizable;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Contracts\Auth\Access\Authorizable as AuthorizableContract;
 
@@ -39,6 +41,26 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
                 $user->login_token = null;
                 $user->login_token_expires_at = null;
                 $user->login_code = null;
+            }
+        });
+
+        // Other records are often matched on these, so let the coordinator know.
+        // This covers every way of changing them, for users and admins.
+        static::updated(function (User $user)
+        {
+            $old = [];
+
+            foreach(['name', 'email'] as $field)
+            {
+                if($user->wasChanged($field))
+                {
+                    $old[$field] = $user->getOriginal($field);
+                }
+            }
+
+            if($old)
+            {
+                event(new AccountChanged($user, $old, Auth::user()));
             }
         });
     }

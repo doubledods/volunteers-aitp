@@ -118,7 +118,7 @@ All configuration is done through the `.env` file in the project root (never com
 | `MAIL_DRIVER` | `log` (write emails to the log) or `smtp` (send them) |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` | Your SMTP provider. Port 465 uses TLS; 587 uses STARTTLS |
 | `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | Sender of all emails. Use a domain your provider may send for |
-| `ADMIN_ALERT_EMAIL` | Gets new registration, shift signup and release alerts (unset = shift alerts off) |
+| `ADMIN_ALERT_EMAIL` | Gets alerts for new registrations, shift signups and releases, and username or email changes (unset = shift alerts off, the rest go to user #1) |
 | `NGINX_PORT` | Host port for the web server (default: 80) |
 | `DB_PORT` | Host port for MariaDB (default: 3306) |
 | `DB_PASSWORD` | Database password, also used as the MariaDB root password. Set it **before the first start**: MariaDB only reads it when it creates the database, so changing it later doesn't change the real password |
