@@ -44,7 +44,7 @@ else
     <p class="slot-back"><a href="/event/{{ $slot->event->id }}">&lsaquo; Back to {{ $slot->event->name }}</a></p>
 
     <h1 class="slot-title">{{ $slot->schedule->shift->name }}</h1>
-    <p class="slot-department">{{ $slot->department->name }}</p>
+    <p class="slot-department">Department: {{ $slot->department->name }}</p>
 
     {!! Form::open(['url' => $url]) !!}
         {{-- Shifts without a set date have neither --}}
