@@ -104,42 +104,53 @@
     }
 }
 
+// Open for sign-up. The text is the shift's time.
 .slot.empty {
+    background-color: var(--color-brand-tint);
+    border-color: var(--color-brand);
+    color: var(--color-brand);
     font-size: 10pt;
+    font-weight: 700;
     line-height: 12pt;
+}
 
-    &:hover {
-        text-decoration: none;
+.slot.taken,
+.slot.taken-by-current-user {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: #fff;
+    line-height: 1em;
+}
+
+// Your own shifts: gold border and a check mark
+.slot.taken-by-current-user {
+    border: 2px solid var(--color-highlight);
+    padding: calc(3pt - 1px);
+    font-weight: 600;
+
+    &::before {
+        content: "\2713\00a0";
+        color: var(--color-highlight);
     }
 }
 
-.slot.taken {
-    background-color: #337ab7;
-    border: 1px solid #fff;
-    line-height: 1em;
-    color: #fff;
-}
-
-.slot.taken:hover, .slot.taken.active {
-    background-color: #337ab7;
-    border: 1px solid #000;
+.slot:hover,
+.slot:focus,
+.slot.active {
     text-decoration: none;
 }
 
-.slot.taken-by-current-user {
-    background-color: #d83664;
-    border: 1px solid #fff;
-    line-height: 1em;
-    color: #fff;
+.slot.empty:hover,
+.slot.empty:focus,
+.slot.empty.active {
+    background-color: #d9edd9;
 }
 
-.slot.taken-by-current-user:hover, .slot.taken-by-current-user.active {
-    background-color: #dd2559;
-    border: 1px solid #000;
-    text-decoration: none;
-}
-
-.slot:hover, .slot.active {
-    background-color:#eee;
-    border: 1px solid #000;
+.slot.taken:hover,
+.slot.taken:focus,
+.slot.taken.active,
+.slot.taken-by-current-user:hover,
+.slot.taken-by-current-user:focus,
+.slot.taken-by-current-user.active {
+    background-color: var(--color-brand-hover);
 }
