@@ -5,6 +5,7 @@ use App\Helpers;
 ?>
 
 @extends('app')
+@section('width', 'content-narrow')
 
 @section('content')
     <h1>Additional Profile Information</h1>

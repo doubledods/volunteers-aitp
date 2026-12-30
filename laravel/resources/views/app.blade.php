@@ -16,7 +16,8 @@
     <body>
         @include('partials/header')
 
-        <section class="content">
+        {{-- Pages can set 'width' to content-narrow (short forms) or content-wide (schedules, big tables) --}}
+        <section class="content @yield('width')">
             @if(Session::has('success'))
                 <?php $success = Session::get('success'); ?>
 

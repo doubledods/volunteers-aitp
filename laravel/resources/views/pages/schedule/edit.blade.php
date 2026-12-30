@@ -28,6 +28,7 @@ foreach($schedule->event->days() as $day)
 ?>
 
 @extends('app')
+@section('width', 'content-wide')
 
 @section('content')
     <h1>Editing schedule for: {{ $schedule->department->name }}</h1>

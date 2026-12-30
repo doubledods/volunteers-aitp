@@ -1,4 +1,5 @@
 @extends('app')
+@section('width', 'content-wide')
 
 @section('content')
     <section class="event" data-id="{{ $event->id }}">

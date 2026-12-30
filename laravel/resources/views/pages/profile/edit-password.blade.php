@@ -1,4 +1,5 @@
 @extends('app')
+@section('width', 'content-narrow')
 
 @section('content')
     <h1>{{ $user->has_password ? 'Change Your Password' : 'Add a Password' }}</h1>

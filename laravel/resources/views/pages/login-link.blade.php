@@ -1,4 +1,5 @@
 @extends('app')
+@section('width', 'content-narrow')
 
 @section('content')
     @if(isset($token))

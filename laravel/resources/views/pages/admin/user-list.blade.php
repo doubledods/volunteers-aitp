@@ -5,6 +5,7 @@
 ?>
 
 @extends('app')
+@section('width', 'content-wide')
 
 @section('content')
     <h1>Registered Users </h1>

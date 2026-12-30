@@ -1,4 +1,5 @@
 @extends('app')
+@section('width', 'content-narrow')
 
 @section('content')
     <h1>Login to Your Account</h1>

@@ -28,6 +28,7 @@ foreach($event->days() as $day)
 ?>
 
 @extends('app')
+@section('width', 'content-wide')
 
 @section('content')
     <h1>Add a shift to the schedule for: {{ $event->name }}</h1>
