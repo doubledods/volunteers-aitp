@@ -109,6 +109,7 @@ All configuration is done through the `.env` file in the project root (never com
 | `SITE_DESCRIPTION` | HTML description shown on the home page |
 | `SITE_URL` | **Required for email.** Public address used in links sent to volunteers, e.g. `https://volunteers.example.org` (no trailing slash) |
 | `REGISTER_INVITE` | Invite code required to register (blank = registration closed) |
+| `INVITE_API_KEY` | Optional. Lets another tool create personal setup links ([one-tap account setup](docs/one-tap-setup.md)) |
 | `DISPLAY_NAME_LABEL` | What to call the public name volunteers choose, shown on profiles, rosters, shift pages, reports and emails (default: "Burner Name"; we use "Display Name") |
 | `EVENT_NOUN` | Your word for the event in "See you at the convention!", shown once online signup has closed. Lowercase (default: "burn"; we use "convention") |
 | `FORCE_HTTPS` | Force `https://` in links and redirects. `false` while serving plain http; `true` once HTTPS works (if unset: `true`) |
@@ -193,6 +194,7 @@ How the app behaves, so you don't have to rediscover it from the code. The [fiel
 
 - **Login links:** off by default; admins turn them on from the Settings page. When on, volunteers can log in with an emailed link or 6-digit code (`/login/link`) that works once, for 30 minutes, so a password is optional at registration. Password logins are limited to 10 tries per account per 15 minutes.
 - **Simplify mobile signup links:** off by default; admins turn it on from the Settings page. When on, phones show each shift once with its spots left and one Sign up button. Computers always show the full schedule.
+- **One-tap account setup:** off by default; admins turn it on from the Settings page. Accepted volunteers get a personal link, check their name, tap Finish, and are logged in. It needs a key in `.env` and another tool (such as n8n) to ask for the links and send the emails. Setup steps: [One-tap account setup](docs/one-tap-setup.md).
 - **Signups close the day before a shift.** From then on volunteers can't take it online, but admins and department leads can still assign people from the slot page. "Today" is in `APP_TIMEZONE`.
 - **Shift passwords bypass the role check** and give the volunteer that shift's roles. Anyone the password is passed on to gets the same access.
 - **Approvals page** (`/approvals`, admins): see who has a role and shifts for an event, and paste a list of emails or usernames to give them all a role at once.
@@ -246,6 +248,7 @@ If you leave `DISPLAY_NAME_LABEL` and `EVENT_NOUN` out, the app uses the origina
 
 - [Field guide](docs/field-guide.md): running the site day to day. Deploys and rollbacks, backups, maintenance schedule, event-season checklists, quirks and troubleshooting
 - [Production server setup](docs/production-setup.md)
+- [One-tap account setup](docs/one-tap-setup.md): optional personal setup links for accepted volunteers
 - [Upgrading an existing Laravel 5.6 install](docs/upgrading-from-laravel-5.md): in place, with a rollback
 - [Laravel 13 upgrade and later fixes](docs/security-cleanup.md)
 - [Writing Tests and Factories](docs/testing.md)

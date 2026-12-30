@@ -38,4 +38,27 @@
             {{ $simpleMobile ? 'Turn simplified links off' : 'Turn simplified links on' }}
         </button>
     {!! Form::close() !!}
+
+    <hr>
+
+    <h3>One-tap account setup: <b>{{ $oneTap ? 'On' : 'Off' }}</b></h3>
+    <p>
+        When on, n8n can create a personal setup link for each accepted volunteer. They check their name, tap Finish, and are logged in.
+        Links work once, for {{ \App\Models\Invite::LIFETIME_DAYS }} days. While this is off, those links show "not found".
+    </p>
+
+    @if(!$inviteKey)
+        <p><b>Not ready yet:</b> set INVITE_API_KEY (at least 32 characters) in the site's .env file, so n8n can connect.</p>
+    @endif
+
+    @if(!$loginLinks)
+        <p>Email login links are off, so the setup page will also ask for a password.</p>
+    @endif
+
+    {!! Form::open(['url' => '/settings/one-tap']) !!}
+        <input type="hidden" name="one_tap_setup" value="{{ $oneTap ? '0' : '1' }}">
+        <button type="submit" class="btn {{ $oneTap ? 'btn-danger' : 'btn-success' }}">
+            {{ $oneTap ? 'Turn one-tap setup off' : 'Turn one-tap setup on' }}
+        </button>
+    {!! Form::close() !!}
 @endsection

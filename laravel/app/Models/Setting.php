@@ -34,4 +34,21 @@ class Setting extends Model
     {
         self::updateOrCreate(['name' => 'simple_mobile_signup'], ['value' => $enabled ? '1' : '0']);
     }
+
+    // "One-tap account setup". Off until an admin turns it on
+    public static function oneTapSetup()
+    {
+        return optional(self::find('one_tap_setup'))->value === '1';
+    }
+
+    public static function setOneTapSetup($enabled)
+    {
+        self::updateOrCreate(['name' => 'one_tap_setup'], ['value' => $enabled ? '1' : '0']);
+    }
+
+    // A blank or short INVITE_API_KEY counts as not set, and nothing can use it
+    public static function inviteKeyIsSet()
+    {
+        return strlen((string) config('app.invite_api_key')) >= 32;
+    }
 }

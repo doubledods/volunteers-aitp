@@ -16,7 +16,10 @@ class SettingsController extends Controller
         $simpleMobile = Setting::simpleMobileSignup();
         $passwordless = User::where('has_password', false)->count();
 
-        return view('pages/admin/settings', compact('loginLinks', 'simpleMobile', 'passwordless'));
+        $oneTap = Setting::oneTapSetup();
+        $inviteKey = Setting::inviteKeyIsSet();
+
+        return view('pages/admin/settings', compact('loginLinks', 'simpleMobile', 'passwordless', 'oneTap', 'inviteKey'));
     }
 
     public function update(Request $request)
@@ -48,6 +51,15 @@ class SettingsController extends Controller
         Setting::setSimpleMobileSignup($enabled);
 
         $request->session()->flash('success', 'Simplified mobile signup links are now ' . ($enabled ? 'on.' : 'off.'));
+        return redirect('/settings');
+    }
+
+    public function updateOneTapSetup(Request $request)
+    {
+        $enabled = $request->input('one_tap_setup') === '1';
+        Setting::setOneTapSetup($enabled);
+
+        $request->session()->flash('success', 'One-tap account setup is now ' . ($enabled ? 'on.' : 'off.'));
         return redirect('/settings');
     }
 }

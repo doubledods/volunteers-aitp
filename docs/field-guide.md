@@ -351,6 +351,7 @@ Laravel releases a new major version every year with two years of security fixes
 - [ ] Download the reports you want to keep (`/reports`: users, departments, hours volunteered, shifts filled, popular camps). They're CSV files that open in a spreadsheet.
 - [ ] Review the Approvals and Roles pages; remove one-off roles you won't reuse.
 - [ ] Consider clearing `REGISTER_INVITE` to close registration until the next season.
+- [ ] Using [one-tap account setup](one-tap-setup.md)? Turn it off in Settings too. It works even while `REGISTER_INVITE` is blank.
 - [ ] Clone the event for next year when you're ready (event page → Clone). Cloning keeps departments, shifts and schedules, and moves every date by the same number of days.
 - [ ] Delete certification uploads you no longer need (they're personal documents).
 

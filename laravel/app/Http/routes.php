@@ -35,6 +35,14 @@ Route::post('/login/code', 'LoginLinkController@code');
 Route::get('/login/link/{token}', 'LoginLinkController@confirm');
 Route::post('/login/link/{token}', 'LoginLinkController@login');
 
+// One-tap account setup, from a personal link in the acceptance email
+Route::get('/welcome/{token}', 'WelcomeController@show');
+Route::post('/welcome/{token}', 'WelcomeController@finish');
+Route::post('/welcome/{token}/renew', 'WelcomeController@renew');
+
+// n8n creates those links here (Authorization: Bearer INVITE_API_KEY)
+Route::post('/api/v1/invites', 'InviteAPIController@create');
+
 Route::get('/forgot', 'PageController@view');
 Route::post('/forgot', 'UserController@forgotPassword');
 Route::get('/forgot/{token}', 'UserController@verifyToken');
@@ -126,6 +134,7 @@ Route::group(['middleware' => ['auth', 'admin']], function()
     Route::get('/settings', 'SettingsController@index');
     Route::post('/settings', 'SettingsController@update');
     Route::post('/settings/mobile-signup', 'SettingsController@updateMobileSignup');
+    Route::post('/settings/one-tap', 'SettingsController@updateOneTapSetup');
 });
 
 // Admin routes

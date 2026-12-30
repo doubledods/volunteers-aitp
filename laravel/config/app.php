@@ -230,6 +230,9 @@ return [
     'site_description' => env('SITE_DESCRIPTION', '[Site description goes here]'),
     'register_invite'  => env('REGISTER_INVITE'),
 
+    // Lets n8n create personal setup links (one-tap account setup)
+    'invite_api_key'   => env('INVITE_API_KEY'),
+
     // Label shown wherever a user's chosen public name appears (profiles,
     // rosters, shift pages, reports, emails). Title Case. The database
     // column and API key stay `burner_name` whatever this says.

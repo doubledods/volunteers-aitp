@@ -13,6 +13,7 @@ class VerifyCsrfToken extends BaseVerifier
      */
     protected $except =
     [
-        //
+        // Called by n8n, which proves itself with a key instead
+        'api/v1/invites',
     ];
 }

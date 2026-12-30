@@ -92,6 +92,18 @@ class Helpers
     }
 
     /**
+     * The database connection stores up to 3 bytes per character, and cuts text
+     * off at the first emoji. Take emoji out so the rest of a name survives.
+     * Accents, Japanese, Korean and so on are kept.
+     * @param  string $text
+     * @return string
+     */
+    public static function withoutEmoji($text)
+    {
+        return (string) preg_replace('/[\x{10000}-\x{10FFFF}\x{FE0F}\x{200D}]/u', '', $text);
+    }
+
+    /**
      * Mail sender Helper
      * Sends an email and catches exceptions
      * @param string    $view       The name of the view containing the email
