@@ -3,7 +3,7 @@
     Your shift will take place on {{ $start_date}} between {{ $start_time }} and {{ $end_time }}.
 </p>
 <p>
-    For volunteer ticketing information, please visit the {{ $event_name }} ticketing webpage. 
+    We'll email your ticket voucher 2–3 weeks before the event.
 </p>
 <p>
     If you did NOT sign up for this shift or would like to CANCEL this shift, <a href="{{ config('app.site_url').'/slot/'.$slot->id.'/view' }}">click here</a>.
