@@ -89,27 +89,29 @@ use App\Helpers;
     @if($user->uploads->count())
         <h2>Uploaded Files</h2>
 
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Description</th>
-                    <th>File</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @foreach($user->uploads as $upload)
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
                     <tr>
-                        <td>{{ $upload->name }}</td>
-                        <td>{{ $upload->description }}</td>
-                        <td><a href='/upload/{{ $upload->id }}/file' target='_blank'>{{ $upload->file }}</a></td>
-                        <td>{{ ucwords($upload->status) }}</td>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>File</th>
+                        <th>Status</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+
+                <tbody>
+                    @foreach($user->uploads as $upload)
+                        <tr>
+                            <td>{{ $upload->name }}</td>
+                            <td>{{ $upload->description }}</td>
+                            <td><a href='/upload/{{ $upload->id }}/file' target='_blank'>{{ $upload->file }}</a></td>
+                            <td>{{ ucwords($upload->status) }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     @endif
 
     <a href="/profile/upload" class="btn btn-primary">Upload a File</a>

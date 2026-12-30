@@ -39,33 +39,35 @@
     </form>
     <hr>
 
-    <table class="table table-hover">
-        <thead>
-            <tr>
-                <th>Username</th>
-                <th>Full Name</th>
-                <th>{{ config('app.display_name_label') }}</th>
-                <th>Email</th>
-                <th>Roles</th>
-                <th>Password</th>
-                <th>Date Registered</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @foreach($users as $user)
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
                 <tr>
-                    <td><a href="/user/{{ $user->id }}">{{ $user->name }}</a></td>
-                    <td>{{ $user->data->full_name ?? '' }}</td>
-                    <td>{{ Helpers::displayName($user) }}</td>
-                    <td>{{ $user->email }}</td>
-                    <td>{{ implode(", ", $user->getRoleNames()) }}</a></td>
-                    <td>{{ $user->has_password ? 'Yes' : 'No' }}</td>
-                    <td>{{ $user->created_at->format('Y-m-d') }}</td>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>{{ config('app.display_name_label') }}</th>
+                    <th>Email</th>
+                    <th>Roles</th>
+                    <th>Password</th>
+                    <th>Date Registered</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+
+            <tbody>
+                @foreach($users as $user)
+                    <tr>
+                        <td><a href="/user/{{ $user->id }}">{{ $user->name }}</a></td>
+                        <td>{{ $user->data->full_name ?? '' }}</td>
+                        <td>{{ Helpers::displayName($user) }}</td>
+                        <td>{{ $user->email }}</td>
+                        <td>{{ implode(", ", $user->getRoleNames()) }}</a></td>
+                        <td>{{ $user->has_password ? 'Yes' : 'No' }}</td>
+                        <td>{{ $user->created_at->format('Y-m-d') }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
 @if($users instanceof \Illuminate\Pagination\LengthAwarePaginator)
 {{ $users->appends(request()->input())->links() }}
 @endif()

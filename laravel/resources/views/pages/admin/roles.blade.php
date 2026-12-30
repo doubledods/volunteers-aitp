@@ -24,39 +24,41 @@
     </form>
     <hr>
 
-    <table class="table table-hover">
-        <thead>
-            <tr>
-                <th>Role</th>
-                <th>Users with this role</th>
-                <th>Shift settings using it</th>
-                <th>&nbsp;</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @foreach($roles as $role)
-                <?php
-                    $users = isset($userCounts[$role->id]) ? $userCounts[$role->id] : 0;
-                    $shifts = isset($shiftCounts[$role->id]) ? $shiftCounts[$role->id] : 0;
-                ?>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
                 <tr>
-                    <td><b>{{ $role->name }}</b></td>
-                    <td><a href="/users?role={{ $role->id }}">{{ $users }}</a></td>
-                    <td>{{ $shifts }}</td>
-                    <td>
-                        @if(in_array($role->name, $builtIn))
-                            <span class="text-muted">Built-in</span>
-                        @else
-                            <form method="POST" action="/role/{{ $role->id }}/delete" style="display:inline"
-                                  onsubmit="return confirm('Delete the {{ $role->name }} role? It will be removed from {{ $users }} user(s) and {{ $shifts }} shift setting(s). This can\'t be undone.');">
-                                {{ csrf_field() }}
-                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                            </form>
-                        @endif
-                    </td>
+                    <th>Role</th>
+                    <th>Users with this role</th>
+                    <th>Shift settings using it</th>
+                    <th>&nbsp;</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+
+            <tbody>
+                @foreach($roles as $role)
+                    <?php
+                        $users = isset($userCounts[$role->id]) ? $userCounts[$role->id] : 0;
+                        $shifts = isset($shiftCounts[$role->id]) ? $shiftCounts[$role->id] : 0;
+                    ?>
+                    <tr>
+                        <td><b>{{ $role->name }}</b></td>
+                        <td><a href="/users?role={{ $role->id }}">{{ $users }}</a></td>
+                        <td>{{ $shifts }}</td>
+                        <td>
+                            @if(in_array($role->name, $builtIn))
+                                <span class="text-muted">Built-in</span>
+                            @else
+                                <form method="POST" action="/role/{{ $role->id }}/delete" style="display:inline"
+                                      onsubmit="return confirm('Delete the {{ $role->name }} role? It will be removed from {{ $users }} user(s) and {{ $shifts }} shift setting(s). This can\'t be undone.');">
+                                    {{ csrf_field() }}
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            @endif
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
 @endsection

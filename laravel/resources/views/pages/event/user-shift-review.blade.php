@@ -82,49 +82,51 @@
                                                         <b>{{$schedule->shift->name}}</b>
                                                     </div>
                                                     
-                                                <table class="table table-hover">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Username</th>
-                                                        <th>Start Time</th>
-                                                        <th>End Time</th>
-                                                        <th>Duration</th>
-                                                        <th>Performance</th>
-                                                    </tr>
-                                                </thead>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Username</th>
+                                                            <th>Start Time</th>
+                                                            <th>End Time</th>
+                                                            <th>Duration</th>
+                                                            <th>Performance</th>
+                                                        </tr>
+                                                    </thead>
 
-                                                <tbody>
-                                                    <?php $slots = $schedule->slots->where('start_date', $day->date->format('Y-m-d'))->where('user_id','!=',null)->sortBy('start_time');
-                                                    ?>
+                                                    <tbody>
+                                                        <?php $slots = $schedule->slots->where('start_date', $day->date->format('Y-m-d'))->where('user_id','!=',null)->sortBy('start_time');
+                                                        ?>
 
-                                                    @foreach($slots as $slot)
-                                                    <tr>
-                                                        <td>{{$slot->user['name']}}</td>
-                                                        <td>{{$slot->start_time}}</td>
-                                                        <td>{{$slot->end_time}}</td>
-                                                        <td>{{$schedule->duration}}</td>
-                                                        <td>
-                                                            <div class="value volunteer">
-                                                                <input type="hidden" class="csrf-token" value="{{ csrf_token() }}">
-                                                                <input type="hidden" class="slot-number" value="{{ $slot->id }}">
+                                                        @foreach($slots as $slot)
+                                                        <tr>
+                                                            <td>{{$slot->user['name']}}</td>
+                                                            <td>{{$slot->start_time}}</td>
+                                                            <td>{{$slot->end_time}}</td>
+                                                            <td>{{$schedule->duration}}</td>
+                                                            <td>
+                                                                <div class="value volunteer">
+                                                                    <input type="hidden" class="csrf-token" value="{{ csrf_token() }}">
+                                                                    <input type="hidden" class="slot-number" value="{{ $slot->id }}">
 
-                                                                <select class="volunteer-status-review" data-status="{{ $slot->status }}">
-                                                                    <option value="">Select One</option>
-                                                                    <option value="flaked">Flaked</option>
-                                                                    <option value="late">Late</option>
-                                                                    <option value="ontime">On Time</option>
-                                                                    <option value="excellent">Excellent</option>
-                                                                </select>
+                                                                    <select class="volunteer-status-review" data-status="{{ $slot->status }}">
+                                                                        <option value="">Select One</option>
+                                                                        <option value="flaked">Flaked</option>
+                                                                        <option value="late">Late</option>
+                                                                        <option value="ontime">On Time</option>
+                                                                        <option value="excellent">Excellent</option>
+                                                                    </select>
 
-                                                                <span class="toast-message">&ensp;
-                                                                    <a href="#">Saved!</a>&ensp;
-                                                                </span>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    @endforeach
-                                                </tbody>
-                                                </table>
+                                                                    <span class="toast-message">&ensp;
+                                                                        <a href="#">Saved!</a>&ensp;
+                                                                    </span>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        @endforeach
+                                                    </tbody>
+                                                    </table>
+                                                </div>
                                             @endforeach
                                     </div>
                                 @endforeach

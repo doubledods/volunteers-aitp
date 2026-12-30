@@ -1,13 +1,30 @@
-body {
-    overflow-x: hidden;
+section.content {
+    // Long emails and names wrap instead of widening the page
+    overflow-wrap: break-word;
+    margin-top: 4em;
+    // Matches the negative margins on Bootstrap rows, so they never stick out past the page
+    padding: 0 15px;
 }
 
-section.content {
-    margin-top: 4em;
+// Wide tables scroll inside their own box at every width. Without this they stretch
+// the page, and on phones that also pushes the header's menu button off screen.
+.table-responsive {
+    overflow-x: auto;
+    border: 0;
+
+    > .table > thead > tr > th,
+    > .table > tbody > tr > td {
+        white-space: normal;
+    }
 }
 
 .jumbotron, .general-alert {
     margin-top: 1em;
+}
+
+.btn-file,
+.btn-file input[type=file] {
+    max-width: 100%;
 }
 
 .btn-file input[type=file] {
@@ -132,11 +149,6 @@ section.content {
 // end button edits
 
 // body edit
-
-section.content {
-    margin-top: 4em;
-    padding: 0 12px;
-}
 
 .user-permissions {
     display: block;

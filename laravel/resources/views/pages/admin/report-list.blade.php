@@ -83,49 +83,51 @@ foreach($events as $event)
                     <div class="users hidden">
                         <h3>Search results</h3>
 
-                        <table class="table table-hover">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>User</th>
-                                    <th>Real Name</th>
-                                    <th>Email</th>
-                                    <th>Include in report?</th>
-                                </tr>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>User</th>
+                                        <th>Real Name</th>
+                                        <th>Email</th>
+                                        <th>Include in report?</th>
+                                    </tr>
 
-                                <tr class="template hidden">
-                                    <td><b>{user_id}</b></td>
-                                    <td><a href="/user/{user_id}">{username}</a></td>
-                                    <td>{full_name}</td>
-                                    <td>{email}</td>
-                                    <td>
-                                        <input type="checkbox" name="user-report[]" value="{user_id}">
-                                    </td>
-                                </tr>
-                            </thead>
+                                    <tr class="template hidden">
+                                        <td><b>{user_id}</b></td>
+                                        <td><a href="/user/{user_id}">{username}</a></td>
+                                        <td>{full_name}</td>
+                                        <td>{email}</td>
+                                        <td>
+                                            <input type="checkbox" name="user-report[]" value="{user_id}">
+                                        </td>
+                                    </tr>
+                                </thead>
 
-                            <tbody>
-                                <tr>
-                                    <td><b>1</b></td>
-                                    <td><a href="/user/1">username</a></td>
-                                    <td>Example User</td>
-                                    <td>example@user.com</td>
-                                    <td>
-                                        <input type="checkbox" name="user-report[]" value="1">
-                                    </td>
-                                </tr>
+                                <tbody>
+                                    <tr>
+                                        <td><b>1</b></td>
+                                        <td><a href="/user/1">username</a></td>
+                                        <td>Example User</td>
+                                        <td>example@user.com</td>
+                                        <td>
+                                            <input type="checkbox" name="user-report[]" value="1">
+                                        </td>
+                                    </tr>
 
-                                <tr>
-                                    <td><b>2</b></td>
-                                    <td><a href="/user/2">user2</a></td>
-                                    <td>Another User</td>
-                                    <td>another@user.com</td>
-                                    <td>
-                                        <input type="checkbox" name="user-report[]" value="2">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                                    <tr>
+                                        <td><b>2</b></td>
+                                        <td><a href="/user/2">user2</a></td>
+                                        <td>Another User</td>
+                                        <td>another@user.com</td>
+                                        <td>
+                                            <input type="checkbox" name="user-report[]" value="2">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -166,41 +168,43 @@ foreach($events as $event)
                     <div class="departments hidden">
                         <h3>Departments</h3>
 
-                        <table class="table table-hover">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Department</th>
-                                    <th>Include in report?</th>
-                                </tr>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Department</th>
+                                        <th>Include in report?</th>
+                                    </tr>
 
-                                <tr class="template hidden">
-                                    <td><b>{department_id}</b></td>
-                                    <td><a href="/department/{department_id}/edit">{department_name}</a></td>
-                                    <td>
-                                        <input type="checkbox" name="department-report[]" value="{department_id}">
-                                    </td>
-                                </tr>
-                            </thead>
+                                    <tr class="template hidden">
+                                        <td><b>{department_id}</b></td>
+                                        <td><a href="/department/{department_id}/edit">{department_name}</a></td>
+                                        <td>
+                                            <input type="checkbox" name="department-report[]" value="{department_id}">
+                                        </td>
+                                    </tr>
+                                </thead>
 
-                            <tbody>
-                                <tr>
-                                    <td><b>1</b></td>
-                                    <td><a href="/department/1/edit">BAMF</a></td>
-                                    <td>
-                                        <input type="checkbox" name="department-report[]" value="1">
-                                    </td>
-                                </tr>
+                                <tbody>
+                                    <tr>
+                                        <td><b>1</b></td>
+                                        <td><a href="/department/1/edit">BAMF</a></td>
+                                        <td>
+                                            <input type="checkbox" name="department-report[]" value="1">
+                                        </td>
+                                    </tr>
 
-                                <tr>
-                                    <td><b>2</b></td>
-                                    <td><a href="/department/2/edit">DPW</a></td>
-                                    <td>
-                                        <input type="checkbox" name="department-report[]" value="2">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                                    <tr>
+                                        <td><b>2</b></td>
+                                        <td><a href="/department/2/edit">DPW</a></td>
+                                        <td>
+                                            <input type="checkbox" name="department-report[]" value="2">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>

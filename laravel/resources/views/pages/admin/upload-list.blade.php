@@ -19,52 +19,54 @@ $statuses =
 
     <input type="hidden" class="csrf-token" value="{{ csrf_token() }}">
 
-    <table class="table table-hover">
-        <thead>
-            <tr>
-                <th>User</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th>File</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @foreach($uploads as $upload)
-                <tr class="upload" data-id="{{ $upload->id }}">
-                    <td><a href="/user/{{ $upload->user->id }}">{{ $upload->user->name }}</a></td>
-                    <td>{{ $upload->name }}</td>
-                    <td>{{ $upload->description }}</td>
-                    <td><a href='/upload/{{ $upload->id }}/file' target='_blank'>{{ $upload->file }}</a></td>
-                    <td>
-                        <select class="upload-status" data-status="{{ $upload->status }}">
-                            @foreach($statuses as $status => $title)
-                                @if($status == $upload->status)
-                                    <option value="{{ $status }}" selected>{{ $title }}</option>
-                                @else
-                                    <option value="{{ $status }}">{{ $title }}</option>
-                                @endif
-                            @endforeach
-                        </select>
-
-                        <span class="buttons">
-                            &ensp;
-
-                            <a class="save-upload">
-                                Save
-                            </a>
-
-                            &ensp;
-
-                            <a class="cancel-upload">
-                                Cancel
-                            </a>
-                        </span>
-                    </td>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>File</th>
+                    <th>Status</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+
+            <tbody>
+                @foreach($uploads as $upload)
+                    <tr class="upload" data-id="{{ $upload->id }}">
+                        <td><a href="/user/{{ $upload->user->id }}">{{ $upload->user->name }}</a></td>
+                        <td>{{ $upload->name }}</td>
+                        <td>{{ $upload->description }}</td>
+                        <td><a href='/upload/{{ $upload->id }}/file' target='_blank'>{{ $upload->file }}</a></td>
+                        <td>
+                            <select class="upload-status" data-status="{{ $upload->status }}">
+                                @foreach($statuses as $status => $title)
+                                    @if($status == $upload->status)
+                                        <option value="{{ $status }}" selected>{{ $title }}</option>
+                                    @else
+                                        <option value="{{ $status }}">{{ $title }}</option>
+                                    @endif
+                                @endforeach
+                            </select>
+
+                            <span class="buttons">
+                                &ensp;
+
+                                <a class="save-upload">
+                                    Save
+                                </a>
+
+                                &ensp;
+
+                                <a class="cancel-upload">
+                                    Cancel
+                                </a>
+                            </span>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
 {{ $uploads->links() }}
 @endsection
