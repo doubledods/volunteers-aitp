@@ -5,6 +5,7 @@ use App\Helpers;
 $class = "slot empty";
 $href = "/slot/{$slot->id}/view";
 $name = "";
+$title = null; // hover text, if different from the name
 
 // If there is no slot user, display a link to the take shift page
 if(is_null($slot->user))
@@ -18,7 +19,8 @@ if(is_null($slot->user))
         $start = strtotime($slot->start_time);
         $end = strtotime($slot->end_time);
 
-        $name = date("h:i a", $start) . " - " . date("h:i a", $end);
+        $name = Helpers::shortTimeRange($slot->start_time, $slot->end_time);
+        $title = date("g:i a", $start) . " - " . date("g:i a", $end);
     }
 }
 
@@ -57,5 +59,5 @@ if(!is_null($slot->start_date))
 ?>
 
 <span class="slot-wrap" data-start="{{ $slot->start_time }}" data-duration="{{ $schedule->duration }}" data-row="{{ $slot->row }}">
-    <a {!! $href !!} class="{{ $class }}" data-id="{{ $slot->id }}" title="{{ $name }}">{{ $name }}</a>
+    <a {!! $href !!} class="{{ $class }}" data-id="{{ $slot->id }}" title="{{ $title ?? $name }}">{{ $name }}</a>
 </span>

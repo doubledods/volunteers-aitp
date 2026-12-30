@@ -36,6 +36,30 @@ class Helpers
     }
 
     /**
+     * Shortest clear way to write a shift's time, for small spaces like the schedule:
+     * "3–5 pm", "5:30–7 pm", "11 am–1 pm"
+     * @param  string $start  start time, HH:MM or HH:MM:SS
+     * @param  string $end    end time, HH:MM or HH:MM:SS
+     * @return string
+     */
+    public static function shortTimeRange($start, $end)
+    {
+        $start = strtotime($start);
+        $end = strtotime($end);
+
+        // Leave out the minutes when they are :00
+        $short = function($time)
+        {
+            return date(date('i', $time) === '00' ? 'g' : 'g:i', $time);
+        };
+
+        // Say am or pm once if both times share it. Shifts that run past midnight always show both.
+        $sameHalf = date('a', $start) === date('a', $end) && $start < $end;
+
+        return $short($start) . ($sameHalf ? '' : date(' a', $start)) . '–' . $short($end) . date(' a', $end);
+    }
+
+    /**
      * Mail sender Helper
      * Sends an email and catches exceptions
      * @param string    $view       The name of the view containing the email

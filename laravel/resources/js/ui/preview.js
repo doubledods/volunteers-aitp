@@ -289,6 +289,28 @@ function decorateTime(time)
     return `${hours.toString()}:${padStart(minutes,2,'0')} ${ampm}`;
 }
 
+// Same format as Helpers::shortTimeRange in PHP: "3–5 pm", "5:30–7 pm", "11 am–1 pm"
+function shortTimeRange(start, end)
+{
+    const parts = function(time)
+    {
+        const hour = Math.floor(time / 3600) % 24;
+        const minutes = Math.floor(time % 3600 / 60);
+
+        return {
+            short: (hour % 12 || 12) + (minutes ? ':' + String(minutes).padStart(2, '0') : ''),
+            half: hour < 12 ? 'am' : 'pm',
+            time: hour * 60 + minutes,
+        };
+    };
+
+    const from = parts(start);
+    const to = parts(end);
+    const sameHalf = from.half === to.half && from.time < to.time;
+
+    return from.short + (sameHalf ? '' : ' ' + from.half) + '–' + to.short + ' ' + to.half;
+}
+
 // Format an hour of the day (0-24) the same way the event page does, e.g. "12 am", "6 pm"
 function hourLabel(hour)
 {
@@ -349,7 +371,7 @@ function makePreview(data)
                     row,
                     start_date: formatTime(currentTime),
                     duration: formatTime(slotDuration),
-                    title: `${decorateTime(currentTime)} - ${decorateTime(currentTime+slotDuration )}`
+                    title: shortTimeRange(currentTime, currentTime + slotDuration)
                 });
             }
         }
