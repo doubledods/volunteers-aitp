@@ -11,7 +11,7 @@
 @include('partials/form/text',
 [
     'name' => 'phone',
-    'label' => 'Phone Number',
+    'label' => 'Your Phone Number',
     'help' => "Only shared with event staff, so we can reach you about your shifts.",
     'value' => $values->phone ?? '',
     'limit' => 255,
@@ -29,7 +29,7 @@
 @include('partials/form/text',
 [
     'name' => 'emergency_phone',
-    'label' => 'Emergency Phone Number',
+    'label' => 'Emergency Contact Phone Number',
     'help' => "Optional. We only use this in an emergency.",
     'value' => $values->emergency_phone ?? '',
     'limit' => 255,
@@ -38,7 +38,7 @@
 @include('partials/form/date',
 [
     'name' => 'birthday',
-    'label' => 'Birthday',
+    'label' => 'Your Birthday',
     'placeholder' => 'YYYY-MM-DD',
     'help' => "Optional. Only event staff can see this. We use it for volunteer statistics.",
     'value' => $values->birthday ?? '',

@@ -36,7 +36,7 @@ use App\Helpers;
         [
             'name' => 'camp',
             'label' => 'Your Camp',
-            'placeholder' => 'Camp Creative Name',
+            'placeholder' => 'Camp Weebu',
             'help' => "Enter your camp name, or the name of your group (optional)",
             'value' => (is_null($user->data)) ? '' : $user->data->camp
         ])
