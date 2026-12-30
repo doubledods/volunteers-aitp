@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Volunteer Database</title>
+        <title>AITP Volunteer Portal</title>
         <link rel="shortcut icon" href="/img/favicon.ico"/>
 
         <!-- Bootstrap styles (without bootstrap-theme, which adds gradients and shadows) -->
@@ -16,7 +16,7 @@
     <body>
         @include('partials/header')
 
-        <section class="content container-fluid">
+        <section class="content">
             @if(Session::has('success'))
                 <?php $success = Session::get('success'); ?>
 

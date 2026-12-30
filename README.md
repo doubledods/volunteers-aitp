@@ -227,8 +227,8 @@ If you leave `DISPLAY_NAME_LABEL` and `EVENT_NOUN` out, the app uses the origina
 
 | What | File |
 |---|---|
-| Logo in the top bar | `laravel/resources/views/partials/header.blade.php` (points to `laravel/public/img/aitp-logo-square.png`) |
-| Footer credit ("Adapted for use by Anime in the Park") | `laravel/resources/views/partials/footer.blade.php` |
+| Logo and name in the top bar | `laravel/resources/views/partials/header.blade.php` (points to `laravel/public/img/aitp-logo-square.png`) |
+| Footer links and credit | `laravel/resources/views/partials/footer.blade.php` |
 | About page (title, links to animeinthepark.com, project history) | `laravel/resources/views/pages/about.blade.php` |
 | Browser tab icon | `laravel/public/img/favicon.ico` |
 | Colors and font | `laravel/resources/css/_theme.scss`; rebuild with `npm run build` |

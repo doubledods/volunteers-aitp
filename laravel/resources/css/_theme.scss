@@ -5,6 +5,7 @@
     --color-brand: #003300;         // logo dark green: header, footer, main buttons
     --color-brand-hover: #0a4a0a;
     --color-brand-active: #001a00;
+    --color-brand-line: #336633;    // thin dividers on dark green
     --color-accent: #66aa66;        // current page underline, focus outline on dark green
     --color-on-brand: #e8eee8;      // text on dark green
     --color-on-brand-strong: #fff;  // hovered or current text on dark green
@@ -12,6 +13,7 @@
     --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
     --radius: 4px;
+    --header-height: 56px;
 }
 
 // Montserrat, hosted here rather than loaded from Google.

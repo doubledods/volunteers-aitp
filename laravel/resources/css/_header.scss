@@ -1,0 +1,255 @@
+// The header. Small screens get a menu button and a full-width panel; the full row
+// of links appears at 992px, the first width where an admin's links fit on one line.
+
+$wide: 992px;
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    height: var(--header-height);
+    padding: 0 15px;
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
+
+    a,
+    button {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--color-on-brand-strong);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+    }
+}
+
+.site-menu-toggle,
+.site-dropdown-toggle {
+    background: none;
+    border: 0;
+    font: inherit;
+}
+
+.site-links,
+.site-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    img {
+        padding: 2px;
+        background-color: #fff;
+        border-radius: 2px;
+    }
+}
+
+.site-menu-toggle {
+    margin-left: auto;
+    margin-right: -10px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+}
+
+// Three bars, drawn from one element
+.site-menu-icon {
+    display: block;
+    width: 22px;
+    height: 16px;
+    margin: 0 auto;
+    border-top: 2px solid;
+    border-bottom: 2px solid;
+
+    &::before {
+        content: "";
+        display: block;
+        margin-top: 5px;
+        border-top: 2px solid;
+    }
+}
+
+.site-menu a,
+.site-dropdown-label,
+.site-dropdown-toggle {
+    display: block;
+    padding: 12px 15px;
+}
+
+.site-dropdown-label {
+    padding-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: .8;
+    overflow-wrap: anywhere;
+}
+
+// The current page
+.site-menu [aria-current] {
+    color: var(--color-on-brand-strong);
+}
+
+@media (max-width: $wide - 1px) {
+    .site-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+        padding-bottom: 10px;
+        background-color: var(--color-brand);
+        border-top: 1px solid var(--color-brand-line);
+    }
+
+    .site-menu-toggle[aria-expanded="true"] + .site-menu {
+        display: block;
+    }
+
+    .site-dropdown-toggle {
+        display: none;
+    }
+
+    .site-dropdown,
+    .site-account {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--color-brand-line);
+    }
+
+    .site-account .site-dropdown {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .site-menu [aria-current] {
+        box-shadow: inset 3px 0 var(--color-accent);
+    }
+}
+
+@media (min-width: $wide) {
+    .site-menu-toggle,
+    .site-dropdown-label {
+        display: none;
+    }
+
+    .site-menu,
+    .site-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .site-menu {
+        flex: 1;
+        min-width: 0;
+        margin-left: 20px;
+        white-space: nowrap;
+    }
+
+    .site-account {
+        margin-left: auto;
+    }
+
+    .site-menu a,
+    .site-dropdown-toggle {
+        padding: 0 12px;
+        line-height: var(--header-height);
+    }
+
+    .site-menu [aria-current],
+    .site-dropdown-toggle.is-current {
+        color: var(--color-on-brand-strong);
+        box-shadow: inset 0 -2px var(--color-accent);
+    }
+
+    .site-dropdown {
+        position: relative;
+
+        // Keyboard focus ring sits inside the bar, where it isn't cut off
+        > .site-dropdown-toggle:focus-visible {
+            outline-offset: -4px;
+        }
+
+        > ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 180px;
+            padding: 6px 0;
+            background-color: var(--color-brand);
+            border-top: 1px solid var(--color-brand-line);
+        }
+
+        > ul a {
+            padding: 0 15px;
+            line-height: 40px;
+
+            &:hover {
+                background-color: var(--color-brand-hover);
+            }
+
+            &:focus-visible {
+                outline-offset: -2px;
+            }
+        }
+
+        > ul [aria-current] {
+            box-shadow: inset 3px 0 var(--color-accent);
+        }
+    }
+
+    .site-dropdown-toggle[aria-expanded="true"] + ul {
+        display: block;
+    }
+
+    .site-dropdown-toggle {
+        display: flex;
+        align-items: center;
+
+        // Long usernames are cut off with an ellipsis
+        span {
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        &::after {
+            content: "";
+            margin-left: 8px;
+            border: 4px solid transparent;
+            border-top-color: currentColor;
+            border-bottom: 0;
+        }
+    }
+
+    .site-account .site-dropdown > ul {
+        left: auto;
+        right: 0;
+    }
+}
+
+@media print {
+    .site-header {
+        display: none;
+    }
+}
