@@ -37,24 +37,14 @@ else
 ?>
 
 @extends('app')
+{{-- Admins and leads get more room for the volunteer search results --}}
+@section('width', isset($adminUrl) ? '' : 'content-narrow')
 
 @section('content')
+    <p class="slot-back"><a href="/event/{{ $slot->event->id }}">&lsaquo; Back to {{ $slot->event->name }}</a></p>
 
-    <h1>
-        @if($taken)
-            @if($self)
-                Your Volunteer Shift for:
-            @else
-                Occupied Volunteer Shift for:
-            @endif
-        @else
-            Available for Volunteering:
-        @endif
-
-        {{ $slot->department->name }} - {{ $slot->schedule->shift->name }}
-    </h1>
-
-    <hr>
+    <h1 class="slot-title">{{ $slot->schedule->shift->name }}</h1>
+    <p class="slot-department">{{ $slot->department->name }}</p>
 
     {!! Form::open(['url' => $url]) !!}
         {{-- Shifts without a set date have neither --}}
@@ -65,28 +55,22 @@ else
             </p>
         @endif
 
-        @if($slot->department->description)
-            <label>About {{ $slot->department->name }}</label>
-            <p>{!! nl2br(e($slot->department->description)) !!}</p>
-        @endif
-
         @if($slot->schedule->shift->description)
-            <label>About {{ $slot->schedule->shift->name }}</label>
             <p>{!! nl2br(e($slot->schedule->shift->description)) !!}</p>
         @endif
 
         @if($taken)
-            <hr>
-
             @if($self)
+                <p class="slot-yours"><b>You're signed up for this shift.</b></p>
+
                 <p>
                     Can't make it? Release this shift so someone else can take it.
                 </p>
 
-                <button type="submit" class="btn btn-danger">Release Shift</button>
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Release this shift? Someone else will be able to take it.');">Release Shift</button>
             @else
                 <p>
-                    This slot has been taken by <b>{{ Helpers::displayName($slot->user) }}</b>.
+                    Taken by <b>{{ Helpers::displayName($slot->user) }}</b>.
                 </p>
 
                 @if(Auth::user()->hasRole('admin') || Auth::user()->hasRole('department-lead'))
@@ -134,33 +118,41 @@ else
 
             @if($slot->schedule->password)
                 <div>
-                    @include('partials/form/text', ['name' => 'password', 'label' => 'This shift requires a password', 'help' => "This shift has been reserved. You must recieve a password from the department lead in order to take this shift."])
+                    @include('partials/form/text', ['name' => 'password', 'label' => 'This shift requires a password', 'help' => "This shift has been reserved. You must receive a password from the department lead in order to take this shift."])
                 </div>
             @else
-                <div>
-                    <label>Allowed User Groups</label>
-                    <ul>
-                        @foreach($slot->schedule->getRoles() as $scheduleRole)
-                            <li>{{ ucwords($scheduleRole->role->name) }}</li>
-                        @endforeach
-                    </ul>
-                </div>
+                <?php
+
+                $groups = [];
+
+                foreach($slot->schedule->getRoles() as $scheduleRole)
+                {
+                    $groups[] = $scheduleRole->role->name;
+                }
+
+                ?>
+
+                {{-- "Volunteer" means anyone, so only mention groups when the shift is restricted --}}
+                @if($groups && !in_array('volunteer', $groups))
+                    <p>Only for: <b>{{ ucwords(implode(', ', $groups)) }}</b></p>
+                @endif
             @endif
 
-            <hr>
-
             <p>
-                Are you sure you want to volunteer for this shift?
-                By registering, you will be expected to perform the duties of this shift for the entire time listed.
-                Please arrive at least 15 minutes ahead of time to be briefed by the previous shift team and answer any questions you have.
+                Please arrive at least 15 minutes early so the team before you can brief you, and plan to stay for the whole shift.
             </p>
 
-            <button type="submit" class="btn btn-primary">Take Shift</button>
+            <button type="submit" class="btn btn-primary btn-lg slot-action">Take Shift</button>
         @endif
 
-        <a href="/event/{{ $slot->event->id }}" class="btn btn-default">Back to Event</a>
+        @if($slot->department->description)
+            <h2 class="slot-about">About {{ $slot->department->name }}</h2>
+            <p>{!! nl2br(e($slot->department->description)) !!}</p>
+        @endif
 
+        {{-- Everything below is for admins and leads --}}
         @if((Auth::user()->hasRole('admin') || Auth::user()->hasRole('department-lead')) && $taken && $other)
+        <hr>
         <p>
             Are you sure you want to remove this user for this shift?
             By releasing {{ Helpers::displayName($slot->user) }}, their slot will be available for other people to take.
@@ -168,6 +160,7 @@ else
         <button formaction="{{ $adminUrl }}" type="submit" class="btn btn-danger">Release Shift</button>
         @endif
         @if((Auth::user()->hasRole('admin') || Auth::user()->hasRole('department-lead')) && !$taken)
+            <hr>
             <a class="btn btn-warning add-volunteer">Add Volunteer</a>
             <input type="hidden" class="csrf-token" name="_token" value="{{ csrf_token() }}">
             <div class="row user-search hidden">

@@ -97,6 +97,50 @@
     }
 }
 
-.slot-when {
+// One shift's page: sign up, release, or see who has it
+.slot-back {
+    margin: 20px 0 0;
+
+    a {
+        display: inline-block;
+        padding: 8px 0; // easier to tap
+    }
+}
+
+h1.slot-title {
+    margin: 8px 0 4px;
+}
+
+.slot-department {
     font-size: 18px;
+    color: #666;
+}
+
+.slot-when {
+    margin: 20px 0;
+    padding: 14px 16px;
+    border-left: 4px solid var(--color-brand);
+    background-color: var(--color-brand-tint);
+    font-size: 20px;
+}
+
+.slot-yours::before {
+    content: "\2713\00a0";
+    font-weight: 700;
+    color: var(--color-link);
+}
+
+.slot-action {
+    margin-top: 12px;
+
+    // Full width on phones. Delete this block for a normal-sized button.
+    @media (max-width: 767px) {
+        display: block;
+        width: 100%;
+    }
+}
+
+h2.slot-about {
+    margin-top: 36px;
+    font-size: 20px;
 }
