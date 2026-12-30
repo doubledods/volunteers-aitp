@@ -11,7 +11,7 @@
             [
                 'name' => 'display_name',
                 'label' => 'What should we call you?',
-                'help' => 'Other volunteers see this name on the schedule.',
+                'help' => 'This will be your display name and username. Other volunteers see this name on the schedule.',
                 'value' => $invite->display_name ?: strtok((string) $invite->full_name, ' '),
                 'limit' => 255,
             ])
@@ -20,7 +20,7 @@
             [
                 'name' => 'full_name',
                 'label' => 'Full name',
-                'help' => 'Only the organizers see this.',
+                'help' => 'Please enter your real name. Only the organizers see this.',
                 'value' => $invite->full_name,
                 'limit' => 255,
             ])
