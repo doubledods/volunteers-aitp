@@ -8,6 +8,7 @@
     --color-brand-line: #336633;    // thin dividers on dark green
     --color-brand-mid: #275b27;     // second main button, such as Register
     --color-brand-mid-hover: #1e471e;
+    --color-link: #2a7a2a;          // links and icons on white
     --color-brand-tint: #f3faf3;    // open shifts
     --color-highlight: #d4a017;     // gold, only for your own shifts
     --color-accent: #66aa66;        // current page underline, focus outline on dark green
@@ -62,4 +63,46 @@
 
 body {
     font-family: var(--font-body);
+}
+
+a {
+    color: var(--color-link);
+
+    &:hover,
+    &:focus {
+        color: var(--color-brand);
+    }
+}
+
+// Links inside sentences are underlined, so color isn't the only thing that marks them
+section.content p a:not(.btn) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.slot:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+}
+
+.pagination > li > a,
+.pagination > li > span {
+    &,
+    &:hover,
+    &:focus {
+        color: var(--color-link);
+    }
+}
+
+.pagination > .active > a,
+.pagination > .active > span {
+    &,
+    &:hover,
+    &:focus {
+        background-color: var(--color-brand);
+        border-color: var(--color-brand);
+        color: #fff;
+    }
 }

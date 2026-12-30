@@ -1,0 +1,43 @@
+// Form fields: roomier, with a green focus outline
+
+$field-height: 40px;
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    height: $field-height;
+    border-radius: var(--radius);
+    box-shadow: none;
+
+    &:focus {
+        border-color: var(--color-link);
+        box-shadow: 0 0 0 2px rgba(42, 122, 42, .25);
+    }
+
+    // iPhones zoom the whole page in when a field's text is smaller than 16px
+    @media (max-width: 767px) {
+        font-size: 16px;
+    }
+}
+
+textarea.form-control {
+    height: auto;
+}
+
+// Buttons that sit beside a field match its height
+.input-group-btn > .btn,
+.form-inline .btn {
+    height: $field-height;
+}
+
+input[type=checkbox],
+input[type=radio] {
+    accent-color: var(--color-link);
+
+    &:focus-visible {
+        outline: 2px solid var(--color-link);
+        outline-offset: 2px;
+    }
+}
