@@ -1,0 +1,85 @@
+// Event cards. Always as many equal columns as fit, and one column on phones.
+.event-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+    margin: 20px 0 40px;
+    padding: 0;
+    list-style: none;
+}
+
+.event-card {
+    position: relative; // the link stretches to fill this
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #d5ddd5;
+    border-radius: var(--radius);
+
+    &:hover {
+        border-color: var(--color-brand);
+        background-color: var(--color-brand-tint);
+    }
+
+    &:focus-within {
+        outline: 2px solid var(--color-link);
+        outline-offset: 2px;
+    }
+
+    > img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+    }
+
+    h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    h3 a {
+        color: var(--color-brand);
+        text-decoration: none;
+        outline: 0;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+    }
+}
+
+.event-card-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+
+    p {
+        margin-bottom: 16px;
+    }
+
+    // Buttons line up along the bottom of a row of cards
+    .btn {
+        margin-top: auto;
+    }
+}
+
+.event-card-past {
+    h3 {
+        font-size: 16px;
+    }
+
+    .event-card-text {
+        padding: 15px 20px;
+    }
+
+    p {
+        margin: 0;
+        color: #666;
+    }
+}

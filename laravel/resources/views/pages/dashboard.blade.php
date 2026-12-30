@@ -20,51 +20,35 @@
 
     @if(count($present))
         <h2>Ongoing Events</h2>
-        <hr>
 
-        @foreach($present as $event)
-            <p>
-                @if($event->featured)
-                    <span class="burn glyphicon glyphicon-fire"></span>
-                @endif
-                
-                <b><a href='/event/{{ $event->id }}'>{{ $event->name }}</a></b>
-                <i>from {{ $event->start_date }} until {{ $event->end_date }}</i>
-            </p>
-        @endforeach
-
-        <br>
+        <ul class="event-cards">
+            @foreach($present as $event)
+                @include('partials/event/card')
+            @endforeach
+        </ul>
     @endif
 
     @if(count($future))
         <h2>Upcoming Events</h2>
-        <hr>
 
-        @foreach($future as $event)
-            <p>
-                @if($event->featured)
-                    <span class="burn glyphicon glyphicon-fire"></span>
-                @endif
+        <ul class="event-cards">
+            @foreach($future as $event)
+                @include('partials/event/card')
+            @endforeach
+        </ul>
+    @endif
 
-                <b><a href='/event/{{ $event->id }}'>{{ $event->name }}</a></b>
-                <i>from {{ $event->start_date }} until {{ $event->end_date }}</i>
-            </p>
-        @endforeach
-
-        <br>
+    @if(!count($present) && !count($future))
+        <p>There are no upcoming events right now.</p>
     @endif
 
     @if(count($past))
         <h2>Past Events</h2>
-        <hr>
 
-        @foreach($past as $event)
-            <p>
-                <b><a href='/event/{{ $event->id }}'>{{ $event->name }}</a></b>
-                <i>from {{ $event->start_date }} until {{ $event->end_date }}</i>
-            </p>
-        @endforeach
-
-        <br>
+        <ul class="event-cards">
+            @foreach($past as $event)
+                @include('partials/event/card', ['isPast' => true])
+            @endforeach
+        </ul>
     @endif
 @endsection
