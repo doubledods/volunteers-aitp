@@ -41,35 +41,8 @@ use App\Helpers;
             'value' => (is_null($user->data)) ? '' : $user->data->camp
         ])
 
-        @include('partials/form/text',
-        [
-            'name' => 'phone',
-            'label' => 'Phone Number',
-            'value' => (is_null($user->data)) ? '' : $user->data->phone
-        ])
-
-        @include('partials/form/text',
-        [
-            'name' => 'emergency_name',
-            'label' => 'Emergency Contact',
-            'value' => (is_null($user->data)) ? '' : $user->data->emergency_name
-        ])
-
-        @include('partials/form/text',
-        [
-            'name' => 'emergency_phone',
-            'label' => 'Emergency Phone Number',
-            'value' => (is_null($user->data)) ? '' : $user->data->emergency_phone
-        ])
-
-        @include('partials/form/date',
-        [
-            'name' => 'birthday',
-            'label' => 'Birthday',
-            'placeholder' => 'YYYY-MM-DD',
-            'help' => 'This will only be used as a part of the event census',
-            'value' => (is_null($user->data)) ? '' : $user->data->birthday
-        ])
+        {{-- Phone, emergency contact and birthday. Their helper text is in that file. --}}
+        @include('pages/profile/partials/contact-fields', ['values' => $user->data])
 
         <button type="submit" class="btn btn-primary">Save Changes</button>
         <a href="/profile" class="btn btn-default">Cancel</a>

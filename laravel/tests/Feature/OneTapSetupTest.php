@@ -102,6 +102,33 @@ class OneTapSetupTest extends TestCase
         $this->assertStringNotContainsString($invite->token, $path);
     }
 
+    public function test_emergency_contact_and_birthday_are_optional()
+    {
+        $path = $this->invite();
+        $this->get($path)->assertOk()->assertSee('name="emergency_name"', false)->assertSee('name="emergency_phone"', false)->assertSee('name="birthday"', false);
+
+        foreach(['2999-01-01', '0026-05-04', 'May 4'] as $wrong)
+        {
+            $this->finish($path, ['birthday' => $wrong, 'emergency_name' => 'Alex'])->assertRedirect($path)->assertSessionHasErrors('birthday');
+        }
+
+        // What they typed is still there to fix
+        $this->get($path)->assertSee('value="Alex"', false);
+
+        $this->finish($path, ['emergency_name' => "Alex \u{1F600}", 'emergency_phone' => '555-0199', 'birthday' => '1990-05-04'])->assertSessionHasNoErrors();
+        $data = User::where('email', 'sam@example.org')->first()->data;
+        $this->assertSame(['Alex', '555-0199', '1990-05-04'], [$data->emergency_name, $data->emergency_phone, substr($data->birthday, 0, 10)]);
+
+        // The usual profile page shows the same details
+        $this->get('/profile/data/edit')->assertOk()->assertSee('value="Alex"', false)->assertSee('value="555-0199"', false)->assertSee('1990-05-04');
+
+        $this->post('/logout');
+        auth()->logout();
+        $this->finish($this->invite(['email' => 'kim@example.org']), ['emergency_name' => '', 'emergency_phone' => '', 'birthday' => ''])->assertSessionHasNoErrors();
+        $data = User::where('email', 'kim@example.org')->first()->data;
+        $this->assertSame([null, null, null], [$data->emergency_name, $data->emergency_phone, $data->birthday]);
+    }
+
     public function test_finishing_twice_makes_one_account()
     {
         $path = $this->invite();

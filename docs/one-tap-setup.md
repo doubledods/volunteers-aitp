@@ -1,6 +1,6 @@
 # One-tap account setup
 
-Optional, and off by default. It lets you email each accepted volunteer their own button. They check their name and phone, tap **Finish**, and are logged in: no invite code, username or password to think up.
+Optional, and off by default. It lets you email each accepted volunteer their own button. They check their name and phone, add an emergency contact and birthday if they like, tap **Finish**, and are logged in: no invite code, username or password to think up.
 
 The portal makes the personal links. Something else has to ask for them and send the emails. Anime in the Park uses n8n and Listmonk, but any tool that can make a web request will do.
 
@@ -90,6 +90,7 @@ Admins have an **Invites** page (Admin menu). It lists who is waiting, whose lin
 - New accounts get the volunteer role, the welcome email, and the usual alert to `ADMIN_ALERT_EMAIL`.
 - Usernames are made from the display name, with a number if it's taken. Names without Latin letters become `volunteer1`, `volunteer2` and so on.
 - Emoji are removed from names, because the database can't store them.
+- The helper text under phone, emergency contact and birthday is in `laravel/resources/views/pages/profile/partials/contact-fields.blade.php`. The setup page and the Additional Profile Information page share it.
 - Unused invites are deleted 30 days after they expire. Names and phone numbers are cleared from an invite once it's used or replaced.
 - Web server access logs record the addresses people open, including unused setup links. Treat those logs as private.
 

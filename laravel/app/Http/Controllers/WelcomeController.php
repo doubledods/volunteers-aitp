@@ -83,7 +83,7 @@ class WelcomeController extends Controller
 
         $input = [];
 
-        foreach(['display_name', 'full_name', 'phone'] as $name)
+        foreach(['display_name', 'full_name', 'phone', 'emergency_name', 'emergency_phone', 'birthday'] as $name)
         {
             $value = $request->input($name);
             $input[$name] = is_string($value) ? trim(Helpers::withoutEmoji($value)) : '';
@@ -96,6 +96,9 @@ class WelcomeController extends Controller
             'display_name' => 'required|max:255',
             'full_name' => 'required|max:255',
             'phone' => 'nullable|max:255',
+            'emergency_name' => 'nullable|max:255',
+            'emergency_phone' => 'nullable|max:255',
+            'birthday' => 'nullable|date_format:Y-m-d|after:1900-01-01|before:today',
         ];
 
         // With login links off, a password is the only way back in
@@ -106,7 +109,11 @@ class WelcomeController extends Controller
             $rules['password'] = 'required|string|min:8|confirmed';
         }
 
-        $validator = validator($request->all(), $rules, ['display_name.required' => 'Please enter a name. Emoji can\'t be used here.']);
+        $validator = validator($request->all(), $rules,
+        [
+            'display_name.required' => 'Please enter a name. Emoji can\'t be used here.',
+            'birthday.*' => 'Please check this date, or leave it empty.',
+        ]);
 
         if($validator->fails())
         {
@@ -249,7 +256,13 @@ class WelcomeController extends Controller
 
         $data = new UserData();
         $data->user_id = $user->id;
-        $data->fill(['burner_name' => $input['display_name'], 'full_name' => $input['full_name'], 'phone' => $input['phone'] ?: null]);
+        $data->fill(['burner_name' => $input['display_name'], 'full_name' => $input['full_name']]);
+
+        foreach(['phone', 'emergency_name', 'emergency_phone', 'birthday'] as $optional)
+        {
+            $data->$optional = $input[$optional] !== '' ? $input[$optional] : null;
+        }
+
         $data->save();
 
         UserRole::assign($user, 'volunteer');

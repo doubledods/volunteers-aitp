@@ -25,8 +25,6 @@
                 'limit' => 255,
             ])
 
-            @include('partials/form/text', ['name' => 'phone', 'label' => 'Phone', 'help' => null, 'value' => $invite->phone, 'limit' => 255])
-
             <div class="form-group">
                 <label class="control-label">Email</label>
                 <p class="form-control-static">{{ $invite->email }}</p>
@@ -37,6 +35,9 @@
                 @include('partials/form/password', ['name' => 'password', 'label' => 'Choose a password', 'placeholder' => 'At least 8 characters'])
                 @include('partials/form/password', ['name' => 'password_confirmation', 'label' => 'Type it again'])
             @endif
+
+            {{-- Phone, emergency contact and birthday. Their helper text is in that file. --}}
+            @include('pages/profile/partials/contact-fields', ['values' => $invite])
 
             <button type="submit" class="btn btn-primary btn-lg btn-block">Finish</button>
         {!! Form::close() !!}
