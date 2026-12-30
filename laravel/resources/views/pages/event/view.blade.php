@@ -56,6 +56,10 @@
         @if($event->departments->count())
             <h2>Available Shifts</h2>
 
+            @if(\Carbon\Carbon::parse($event->end_date)->endOfDay()->isFuture())
+                <p class="signup-hint"><b>Tap a time to sign up.</b> If you see a name, that spot is taken.</p>
+            @endif
+
             <form class="form-inline event-filter">
                 Filter:
 
