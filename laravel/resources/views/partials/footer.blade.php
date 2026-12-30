@@ -2,7 +2,8 @@
     <div class="site-footer-inner">
         <div>
             <h2>Anime in the Park</h2>
-            <p>Art, music and cosplay in public parks.</p>
+            <p>We bring art, music, and cosplay to public parks.<br><br></p>
+            <p><em>Need a login?</em> <a href="https://animeinthepark.com/register/volunteer/">Apply</a> to become a volunteer first.</p>
         </div>
 
         <nav aria-label="Anime in the Park website">
@@ -20,9 +21,9 @@
         <div>
             <h2>Open source</h2>
             <p>
-                <a href="https://github.com/doubledods/volunteers-aitp">Get this site's code</a>.
-                Based on <a href="https://github.com/playasoft/laravel-voldb">laravel-voldb</a>
-                by <a href="https://github.com/playasoft/laravel-voldb/graphs/contributors">its contributors</a>.
+
+                This project is 100% Free Open Source Software, available via <a href="https://github.com/playasoft/laravel-voldb">GitHub</a>.
+                <br><br> Made with love by <a href="https://github.com/playasoft/laravel-voldb/graphs/contributors">nerds</a>. 💖 <br><br><a href="https://github.com/doubledods/volunteers-aitp">Source code</a> adapted for use by <a href="https://animeinthepark.com/">Anime in the Park</a>. 🌳
             </p>
         </div>
     </div>
