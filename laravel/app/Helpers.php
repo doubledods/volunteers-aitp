@@ -80,7 +80,7 @@ class Helpers
             }
             \Log::error($exception);
 
-            app('request')->session()->flash('warning', "Unable to send email, SMTP error. Please notify the administrator of this volunteer database.");
+            app('request')->session()->flash('warning', "Unable to send email, SMTP error. Please notify the administrator of the Volunteer Portal.");
         }
     }
     /**

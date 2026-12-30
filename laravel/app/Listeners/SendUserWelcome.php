@@ -31,7 +31,7 @@ class SendUserWelcome
         
         Helpers::sendMail('emails/user-welcome', compact('user'), function ($message) use ($user)
         {
-            $message->to($user->email, $user->name)->subject('Welcome to the Volunteer Database!');
+            $message->to($user->email, $user->name)->subject('Welcome to the Volunteer Portal!');
         });
     }
 }

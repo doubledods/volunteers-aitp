@@ -1,7 +1,7 @@
 <h1>New file uploaded!</h1>
 
 <p>
-    A new file has been uploaded on the Volunteer Database.
+    A new file has been uploaded on the Volunteer Portal.
 </p>
 
 <ul>

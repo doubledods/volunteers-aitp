@@ -225,7 +225,7 @@ return [
     |
     */
 
-    'site_name'        => env('SITE_NAME', 'Volunteer Database'),
+    'site_name'        => env('SITE_NAME', 'Volunteer Portal'),
     'site_url'         => env('SITE_URL'),
     'site_description' => env('SITE_DESCRIPTION', '[Site description goes here]'),
     'register_invite'  => env('REGISTER_INVITE'),

@@ -1,4 +1,4 @@
-<h1>Welcome to the Volunteer Database!</h1>
+<h1>Welcome to the Volunteer Portal!</h1>
 
 <p>
     This email is a confirmation of your newly registered account on <a href="{{ config('app.site_url') }} ">{{ config('app.site_name') }}</a>.
