@@ -1,0 +1,45 @@
+// Text beside a tall picture; the picture goes underneath on phones
+.home {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+    padding: 20px 0;
+
+    @media (min-width: 768px) {
+        grid-template-columns: 3fr 2fr;
+        gap: 60px;
+    }
+
+    h1 {
+        margin: 0 0 20px;
+        font-size: 36px;
+        font-weight: 600;
+        color: var(--color-brand);
+
+        @media (min-width: 992px) {
+            font-size: 48px;
+        }
+    }
+
+    p {
+        max-width: 34em;
+        margin-bottom: 16px;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+}
+
+.home-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.home-picture {
+    justify-self: center;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 600px;
+}

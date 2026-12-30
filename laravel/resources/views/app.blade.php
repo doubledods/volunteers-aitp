@@ -2,7 +2,8 @@
 <html>
     <head>
         <title>AITP Volunteer Portal</title>
-        <link rel="shortcut icon" href="/img/favicon.ico"/>
+        <link rel="icon" href="/img/favicon.ico">
+        <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 
         <!-- Bootstrap styles (without bootstrap-theme, which adds gradients and shadows) -->
         <link rel="stylesheet" href="/css/bootstrap.min.css">

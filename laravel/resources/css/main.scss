@@ -4,6 +4,7 @@
 @use 'header';
 @use 'footer';
 @use 'admin';
+@use 'pages/home';
 @use 'pages/event';
 @use 'pages/timegrid';
 @use 'partials/timegrid' as partial-timegrid;

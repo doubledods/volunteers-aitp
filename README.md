@@ -230,7 +230,8 @@ If you leave `DISPLAY_NAME_LABEL` and `EVENT_NOUN` out, the app uses the origina
 | Logo and name in the top bar | `laravel/resources/views/partials/header.blade.php` (points to `laravel/public/img/aitp-logo-square.png`) |
 | Footer links and credit | `laravel/resources/views/partials/footer.blade.php` |
 | About page (title, links to animeinthepark.com, project history) | `laravel/resources/views/pages/about.blade.php` |
-| Browser tab icon | `laravel/public/img/favicon.ico` |
+| Browser tab icon, and the icon for phone home screens | `laravel/public/img/favicon.ico`, `laravel/public/img/apple-touch-icon.png` (both made from `aitp-site-icon.png`) |
+| Home page picture and "how to join" text | `laravel/resources/views/pages/home.blade.php` |
 | Colors and font | `laravel/resources/css/_theme.scss`; rebuild with `npm run build` |
 | Emails sent to volunteers | `laravel/resources/views/emails/` (for example, the shift confirmation mentions the event's ticketing page) |
 | "Camp" wording (a burner-event term for a group volunteers belong to): profile fields, the "Most popular camps" report, the "Camp Name" CSV column | `laravel/resources/views/pages/profile/edit-data.blade.php`, `laravel/resources/views/pages/admin/edit-user-profile.blade.php`, `laravel/resources/views/pages/profile/view.blade.php`, `laravel/resources/views/pages/admin/user-profile.blade.php`, `laravel/resources/views/pages/admin/report-list.blade.php`, `laravel/app/Http/Controllers/ReportController.php` |
