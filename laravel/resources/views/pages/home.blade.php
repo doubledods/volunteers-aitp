@@ -19,8 +19,7 @@
             </div>
         </div>
 
-        {{-- Placeholder. Put the real picture in public/img, then change src and alt here.
-             Any tall picture works; about 1200 x 1800 looks sharp on all screens. --}}
-        <img class="home-picture" src="/img/home-placeholder.svg" alt="" width="600" height="900">
+        {{-- Any tall picture works; about 1200 x 1800 looks sharp on all screens. --}}
+        <img class="home-picture" src="/img/mizumi-chan.png" alt="" width="1200" height="1800">
     </div>
 @endsection
