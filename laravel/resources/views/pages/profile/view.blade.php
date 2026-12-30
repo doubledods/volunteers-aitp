@@ -7,11 +7,6 @@ use App\Helpers;
 @extends('app')
 
 @section('content')
-    <h1>Next Steps</h1>
-    <p>Thank you for registering! To sign up for a shift, please visit the home page and choose an event.</p>
-    <p><a href="/">Browse upcoming events</a></p>
-    <hr>
-
     <h1>
         Your Profile
 
