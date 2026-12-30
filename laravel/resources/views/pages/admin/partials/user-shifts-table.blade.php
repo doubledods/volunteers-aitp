@@ -18,8 +18,8 @@
                         <td><a href="/event/{{ $slot->event->id }}">{{ $slot->event->name }}</a></td>
                         <td>{{ $slot->department->name }}</td>
                         <td>{{ $slot->schedule->shift->name }}</td>
-                        <td>{{ date('D M j, Y', strtotime($slot->start_date)) }}</td>
-                        <td>{{ date('g:i a', strtotime($slot->start_time)) }} - {{ date('g:i a', strtotime($slot->end_time)) }}</td>
+                        <td>{{ \App\Helpers::niceDate($slot->start_date) }}</td>
+                        <td>{{ \App\Helpers::shortTimeRange($slot->start_time, $slot->end_time) }}</td>
                         <td><a href="/slot/{{ $slot->id }}/view" class="btn btn-sm btn-default">View</a></td>
                     </tr>
                 @endif

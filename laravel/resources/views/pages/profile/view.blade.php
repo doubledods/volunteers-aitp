@@ -119,17 +119,5 @@ use App\Helpers;
     <hr>
     <h1>Your Shifts</h1>
 
-    @if(isset($upcoming) && $upcoming->count())
-        <h3>Upcoming</h3>
-        @include('pages.profile.partials.shifts-table', ['slots' => $upcoming])
-    @endif
-
-    @if(isset($past) && $past->count())
-        <h3>Past</h3>
-        @include('pages.profile.partials.shifts-table', ['slots' => $past])
-    @endif
-
-    @if(!isset($upcoming) || (!$upcoming->count() && !$past->count()))
-        <p>You haven't signed up for any shifts yet. When you do, they will be listed here.</p>
-    @endif
+    @include('pages.profile.partials.shift-list')
 @endsection

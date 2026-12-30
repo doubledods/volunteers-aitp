@@ -30,15 +30,7 @@
             <img class="pull-right" src="/files/event/{{ $event->image }}">
         @endif
 
-        <div>
-            <label>Start Date</label>
-            {{ $event->start_date }}
-        </div>
-
-        <div>
-            <label>End Date</label>
-            {{ $event->end_date }}
-        </div>
+        <p><b>{{ \App\Helpers::niceDateRange($event->start_date, $event->end_date) }}</b></p>
 
         @if($event->description)
             <label>Description</label>
@@ -72,7 +64,7 @@
                         <option value="all">Show All Days</option>
 
                         @foreach($event->days(true) as $day)
-                            <option value="{{ $day->date->format('Y-m-d') }}">{{ $day->name }} - {{ $day->date->format('Y-m-d') }}</option>
+                            <option value="{{ $day->date->format('Y-m-d') }}">{{ $day->date->format('l, M j') }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -178,8 +170,8 @@
                 @foreach($event->days(true) as $day)
                     <div class="day" data-date="{{ $day->date->format('Y-m-d') }}">
                         <div class="heading">
-                            <h3>{{ $day->name }}</h3>
-                            &mdash; <i>{{ $day->date->format('Y-m-d') }}</i>
+                            <h3>{{ $day->date->format('l, M j') }}</h3>
+                            
                         </div>
 
                         <div class="shift-wrap">

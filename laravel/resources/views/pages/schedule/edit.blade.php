@@ -22,7 +22,7 @@ $days = [];
 
 foreach($schedule->event->days() as $day)
 {
-    $days[$day->date->format('Y-m-d')] = $day->name . " (" . $day->date->format('Y-m-d') . ")";
+    $days[$day->date->format('Y-m-d')] = $day->date->format('l, M j');
 }
 
 ?>

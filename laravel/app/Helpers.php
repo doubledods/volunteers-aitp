@@ -2,6 +2,8 @@
 
 namespace App;
 
+use Carbon\Carbon;
+
 class Helpers
 {
     /**
@@ -33,6 +35,36 @@ class Helpers
         }
 
         return $display_name;
+    }
+
+    /**
+     * A date people can read at a glance: "Fri, Mar 19, 2027"
+     * @param  string $date  anything Carbon can parse, usually YYYY-MM-DD
+     * @return string        the date, or an empty string if there isn't one
+     */
+    public static function niceDate($date)
+    {
+        return empty($date) ? '' : Carbon::parse($date)->format('D, M j, Y');
+    }
+
+    /**
+     * An event's dates: "Sat, Mar 20, 2027" or "Fri, Mar 19 – Sun, Mar 21, 2027"
+     * @param  string $start  first day
+     * @param  string $end    last day
+     * @return string
+     */
+    public static function niceDateRange($start, $end)
+    {
+        $first = Carbon::parse($start);
+        $last = Carbon::parse($end);
+
+        if($first->isSameDay($last))
+        {
+            return self::niceDate($first);
+        }
+
+        // Say the year once when both days share it
+        return $first->format($first->year === $last->year ? 'D, M j' : 'D, M j, Y') . ' – ' . self::niceDate($last);
     }
 
     /**

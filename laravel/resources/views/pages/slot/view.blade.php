@@ -57,20 +57,13 @@ else
     <hr>
 
     {!! Form::open(['url' => $url]) !!}
-        <div>
-            <label>Start Date</label>
-            {{ $slot->start_date }}
-        </div>
-
-        <div>
-            <label>Start Time</label>
-            {{ $slot->start_time }}
-        </div>
-
-        <div>
-            <label>End Time</label>
-            {{ $slot->end_time }}
-        </div>
+        {{-- Shifts without a set date have neither --}}
+        @if($slot->start_date)
+            <p class="slot-when">
+                <b>{{ Helpers::niceDate($slot->start_date) }}</b><br>
+                {{ Helpers::shortTimeRange($slot->start_time, $slot->end_time) }}
+            </p>
+        @endif
 
         @if($slot->department->description)
             <label>About {{ $slot->department->name }}</label>
@@ -87,8 +80,7 @@ else
 
             @if($self)
                 <p>
-                    Are you sure you want to cancel volunteering for this shift?
-                    By canceling, your slot will be available for other people to take.
+                    Can't make it? Release this shift so someone else can take it.
                 </p>
 
                 <button type="submit" class="btn btn-danger">Release Shift</button>

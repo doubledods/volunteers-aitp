@@ -311,6 +311,13 @@ function shortTimeRange(start, end)
     return from.short + (sameHalf ? '' : ' ' + from.half) + '–' + to.short + ' ' + to.half;
 }
 
+// "2027-03-19" as "Mar 19"
+function niceDate(date)
+{
+    // Noon, so the time zone can't move it to another day
+    return new Date(date + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+}
+
 // Format an hour of the day (0-24) the same way the event page does, e.g. "12 am", "6 pm"
 function hourLabel(hour)
 {
@@ -381,7 +388,7 @@ function makePreview(data)
     let days = data.days.reduce(function createDays(days, day){
         return days.concat({
             name: day.name,
-            date: day.date,
+            date: niceDate(day.date),
             departments: [{
                 id: data.department.id,
                 name:data.department.name,

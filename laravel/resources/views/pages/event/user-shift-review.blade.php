@@ -15,7 +15,7 @@
                         <option value="all">Show All Days</option>
 
                         @foreach($event->days(true) as $day)
-                            <option value="{{ $day->date->format('Y-m-d') }}">{{ $day->name }} - {{ $day->date->format('Y-m-d') }}</option>
+                            <option value="{{ $day->date->format('Y-m-d') }}">{{ $day->date->format('l, M j') }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -35,8 +35,8 @@
             @foreach($event->days(true) as $day)
                     <div class="day" data-date="{{ $day->date->format('Y-m-d') }}">
                         <div class="heading">
-                            <h3>{{ $day->name }}</h3>
-                            &mdash; <i>{{ $day->date->format('Y-m-d') }}</i>
+                            <h3>{{ $day->date->format('l, M j') }}</h3>
+                            
                         </div>
 
                             <div class="department-wrap">
@@ -102,8 +102,8 @@
                                                         @foreach($slots as $slot)
                                                         <tr>
                                                             <td>{{$slot->user['name']}}</td>
-                                                            <td>{{$slot->start_time}}</td>
-                                                            <td>{{$slot->end_time}}</td>
+                                                            <td>{{ date('g:i a', strtotime($slot->start_time)) }}</td>
+                                                            <td>{{ date('g:i a', strtotime($slot->end_time)) }}</td>
                                                             <td>{{$schedule->duration}}</td>
                                                             <td>
                                                                 <div class="value volunteer">

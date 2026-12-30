@@ -63,7 +63,7 @@
                         <td>{{ $user->email }}</td>
                         <td>{{ implode(", ", $user->getRoleNames()) }}</a></td>
                         <td>{{ $user->has_password ? 'Yes' : 'No' }}</td>
-                        <td>{{ $user->created_at->format('Y-m-d') }}</td>
+                        <td>{{ $user->created_at->format('M j, Y') }}</td>
                     </tr>
                 @endforeach
             </tbody>

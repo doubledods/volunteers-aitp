@@ -83,10 +83,10 @@ use App\Helpers;
                     ?>
                     <tr class="{{ $background % 2 ? 'grey' : ''}}">
                         <td>&nbsp;</td>
-                        <td>{{ $slot->start_date }}</td>
+                        <td>{{ $date->format('M j, Y') }}</td>
                         <td>{{ $day }}</td>
-                        <td>{{ $slot->start_time }} ({{ date("h:i a", $start) }})</td>
-                        <td>{{ $slot->end_time }} ({{ date("h:i a", $end) }})</td>
+                        <td>{{ date("g:i a", $start) }}</td>
+                        <td>{{ date("g:i a", $end) }}</td>
                         <td>
                             @if($slot->user()->exists())
                                 <b>{{ $slot->user->name }}</b>

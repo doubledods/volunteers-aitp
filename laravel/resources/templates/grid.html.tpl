@@ -3,7 +3,7 @@
   <% for(var day=0; day<days.length; day++) {%>
      <div class="day">
        <div class="heading">
-         <h3><%= days[day].name %></h3> — <i><%= days[day].date %></i>
+         <h3><%= days[day].name %>, <%= days[day].date %></h3>
        </div>
        <div class="shift-wrap">
          <div class="timegrid" data-start-hour="<%= gridStart %>" data-end-hour="<%= gridEnd %>">
