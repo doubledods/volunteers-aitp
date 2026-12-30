@@ -77,7 +77,8 @@ a {
 }
 
 // Links inside sentences are underlined, so color isn't the only thing that marks them
-section.content p a:not(.btn) {
+section.content p a:not(.btn),
+section.content ol a:not(.btn) {
     text-decoration: underline;
     text-underline-offset: 2px;
 }
