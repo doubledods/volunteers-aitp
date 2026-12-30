@@ -15,6 +15,6 @@
         </p>
 
         <button type="submit" class="btn btn-danger">Delete User</button>
-        <a href="/user/{{ $user->id }}" class="btn btn-primary">Cancel</a>
+        <a href="/user/{{ $user->id }}" class="btn btn-default">Cancel</a>
     {!! Form::close() !!}
 @endsection

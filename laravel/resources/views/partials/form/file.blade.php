@@ -2,7 +2,7 @@
 
 @section('html')
     <div>
-        <span class="btn btn-primary btn-file">
+        <span class="btn btn-default btn-file">
             <input type="file" name="{{ $name }}" id="{{ $name }}-field">
         </span>
 

@@ -34,7 +34,7 @@
                             <td>{{ Carbon::parse($slot->start_time)->format('h:i a') }} ({{ $slot->start_time }})</td>
                             <td>{{ Carbon::parse($slot->end_time)->format('h:i a') }} ({{ $slot->end_time }})</td>
                             <td>
-                                <a href="/slot/{{ $slot->id }}/view" class="btn btn-primary">View Details</a>
+                                <a href="/slot/{{ $slot->id }}/view" class="btn btn-default">View Details</a>
                             </td>
                         </tr>
                     @endforeach
@@ -70,7 +70,7 @@
                                 <td>{{ Carbon::parse($slot->start_date)->format('l') }} ({{ $slot->start_date }})</td>
                                 <td>{{ Carbon::parse($slot->start_time)->format('h:i a') }} ({{ $slot->start_time }})</td>
                                 <td>{{ Carbon::parse($slot->end_time)->format('h:i a') }} ({{ $slot->end_time }})</td>
-                                <td><a href="/slot/{{ $slot->id }}/view" class="btn btn-primary">View Details</a></td>
+                                <td><a href="/slot/{{ $slot->id }}/view" class="btn btn-default">View Details</a></td>
                             </tr>
                         @endif
                     @endforeach

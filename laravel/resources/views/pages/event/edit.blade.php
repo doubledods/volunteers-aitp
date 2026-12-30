@@ -20,8 +20,8 @@
 
         @include('partials/event/timegrid-settings')
 
-        <button type="submit" class="btn btn-success">Save Changes</button>
-        <a href="/event/{{ $event->id }}" class="btn btn-primary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="/event/{{ $event->id }}" class="btn btn-default">Cancel</a>
 
     {!! Form::close() !!}
 @endsection

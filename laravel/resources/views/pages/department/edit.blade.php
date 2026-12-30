@@ -3,7 +3,7 @@
 @section('content')
     <div class="header-buttons pull-right">
         @can('create-shift')
-            <a href="/event/{{ $department->event->id }}/shift/create" class="btn btn-primary">Create Shift</a>
+            <a href="/event/{{ $department->event->id }}/shift/create" class="btn btn-default">Create Shift</a>
         @endcan
 
         @can('delete-department')
@@ -20,7 +20,7 @@
         @include('partials/form/text', ['name' => 'name', 'label' => 'Department Name', 'placeholder' => "General department name", 'value' => $department->name])
         @include('partials/form/textarea', ['name' => 'description', 'label' => 'Description', 'placeholder' => 'A brief description of this department', 'value' => $department->description])
 
-        <button type="submit" class="btn btn-success">Save Changes</button>
-        <a href="/event/{{ $department->event->id }}" class="btn btn-primary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="/event/{{ $department->event->id }}" class="btn btn-default">Cancel</a>
     {!! Form::close() !!}
 @endsection

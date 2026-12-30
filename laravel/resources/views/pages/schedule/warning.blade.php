@@ -20,8 +20,8 @@
 
         <input type="hidden" name="preserved-data" value="{{ base64_encode(serialize($input)) }}">
 
-        <button type="submit" class="btn btn-success">Yes, Save Changes</button>
-        <a href="/event/{{ $schedule->event->id }}" class="btn btn-primary">No, Cancel</a>
+        <button type="submit" class="btn btn-primary">Yes, Save Changes</button>
+        <a href="/event/{{ $schedule->event->id }}" class="btn btn-default">No, Cancel</a>
         
     {!! Form::close() !!}
 @endsection

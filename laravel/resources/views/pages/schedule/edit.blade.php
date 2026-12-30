@@ -156,8 +156,8 @@ foreach($schedule->event->days() as $day)
         </div>
 
         <div class="col-md-12">
-            <button type="submit" class="btn btn-success">Save Changes</button>
-            <a href="/event/{{ $schedule->event->id }}" class="btn btn-primary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a href="/event/{{ $schedule->event->id }}" class="btn btn-default">Cancel</a>
 
             @can('delete-schedule')
                 <a href="/schedule/{{ $schedule->id }}/delete" class="btn btn-danger">Delete from the Schedule</a>

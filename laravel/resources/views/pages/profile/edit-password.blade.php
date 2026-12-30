@@ -13,7 +13,7 @@
         @include('partials/form/password', ['name' => 'new_password', 'label' => 'New Password', 'placeholder' => 'An even better password'])
         @include('partials/form/password', ['name' => 'new_password_confirmation', 'label' => 'Confirm New Password', 'placeholder' => 'Type your password again'])
 
-        <button type="submit" class="btn btn-success">Update Password</button>
-        <a href="/profile" class="btn btn-primary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Update Password</button>
+        <a href="/profile" class="btn btn-default">Cancel</a>
     {!! Form::close() !!}
 @endsection

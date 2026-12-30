@@ -12,6 +12,6 @@
         @include('partials/form/date', ['name' => 'start_date', 'label' => 'New Start Date'])
         
         <button type="submit" class="btn btn-primary">Clone Event</button>
-        <a href="/event/{{ $event->id }}" class="btn btn-danger">Cancel</a>
+        <a href="/event/{{ $event->id }}" class="btn btn-default">Cancel</a>
     {!! Form::close() !!}
 @endsection

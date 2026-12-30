@@ -12,10 +12,10 @@
     </h1>
     <hr>
 
-    <a href="/profile" class="btn btn-primary">View Your Profile</a>
+    <a href="/profile" class="btn btn-default">View Your Profile</a>
 
     @can('create-event')
-        <a href="/event" class="btn btn-primary">Create an Event</a>
+        <a href="/event" class="btn btn-default">Create an Event</a>
     @endcan
 
     @if(count($present))

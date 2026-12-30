@@ -4,7 +4,7 @@
     <h1>All Shifts for: {{ $event->name }}</h1>
     <hr>
 
-    <a href="/event/{{ $event->id }}" class="btn btn-primary">Back to Event</a>
+    <a href="/event/{{ $event->id }}" class="btn btn-default">Back to Event</a>
 
     @can('create-shift')
         <a href="/event/{{ $event->id }}/shift/create" class="btn btn-primary">Create New Shift</a>
@@ -18,7 +18,7 @@
 
             <p>
                 @can('edit-department')
-                    <a href="/department/{{ $department->id }}/edit" class="btn btn-primary">Edit Department</a>
+                    <a href="/department/{{ $department->id }}/edit" class="btn btn-default">Edit Department</a>
                 @endcan
             </p>
 
@@ -34,7 +34,7 @@
 
                     <p>
                         @can('edit-shift')
-                            <a href="/shift/{{ $shift->id }}/edit" class="btn btn-success">Edit Shift</a>
+                            <a href="/shift/{{ $shift->id }}/edit" class="btn btn-default">Edit Shift</a>
                         @endcan
                     </p>
                 </div>

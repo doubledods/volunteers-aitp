@@ -163,10 +163,10 @@ else
                 Please arrive at least 15 minutes ahead of time to be briefed by the previous shift team and answer any questions you have.
             </p>
 
-            <button type="submit" class="btn btn-success">Take Shift</button>
+            <button type="submit" class="btn btn-primary">Take Shift</button>
         @endif
 
-        <a href="/event/{{ $slot->event->id }}" class="btn btn-primary">Back to Event</a>
+        <a href="/event/{{ $slot->event->id }}" class="btn btn-default">Back to Event</a>
 
         @if((Auth::user()->hasRole('admin') || Auth::user()->hasRole('department-lead')) && $taken && $other)
         <p>
@@ -190,7 +190,7 @@ else
                 </div>
 
                 <div class="col-md-1 search">
-                    <button class="user-search btn btn-success"><i class="glyphicon glyphicon-search"></i></button>
+                    <button class="user-search btn btn-primary"><i class="glyphicon glyphicon-search"></i></button>
                 </div>
             </div>
 

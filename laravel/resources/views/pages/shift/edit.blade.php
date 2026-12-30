@@ -33,8 +33,8 @@
         @include('partials/form/textarea', ['name' => 'description', 'label' => 'Description', 'placeholder' => "The best shift you'll ever sign up for!", 'value' => $shift->description])
         @include('partials/roles', ['selected' => $shift->roles, 'help' => "These are the defaults for this shift. You can still customize training options later when adding a shift to the schedule."])
 
-        <button type="submit" class="btn btn-success">Save Changes</button>
-        <a href="/event/{{ $shift->event->id }}" class="btn btn-primary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="/event/{{ $shift->event->id }}" class="btn btn-default">Cancel</a>
         
     {!! Form::close() !!}
 @endsection

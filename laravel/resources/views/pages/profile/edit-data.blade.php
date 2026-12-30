@@ -71,7 +71,7 @@ use App\Helpers;
             'value' => (is_null($user->data)) ? '' : $user->data->birthday
         ])
 
-        <button type="submit" class="btn btn-success">Save Changes</button>
-        <a href="/profile" class="btn btn-primary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="/profile" class="btn btn-default">Cancel</a>
     {!! Form::close() !!}
 @endsection

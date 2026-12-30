@@ -74,7 +74,7 @@ use App\Helpers;
             @endforeach
         </div>
         <hr>
-    <a href="/user/{{$user->id}}/edit" class="btn btn btn-primary">Edit User</a>
+    <a href="/user/{{$user->id}}/edit" class="btn btn btn-default">Edit User</a>
     <a href="/user/{{$user->id}}/delete" class="btn btn-danger">Delete User</a>
     </div>
 

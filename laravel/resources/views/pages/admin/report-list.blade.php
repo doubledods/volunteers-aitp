@@ -69,7 +69,7 @@ foreach($events as $event)
                     </div>
 
                     <div class="col-md-1 search">
-                        <button class="btn btn-success">Search</button>
+                        <button class="btn btn-primary">Search</button>
                     </div>
                 </div>
 

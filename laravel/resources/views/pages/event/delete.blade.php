@@ -10,6 +10,6 @@
         </p>
         
         <button type="submit" class="btn btn-danger">Delete Event</button>
-        <a href="/event/{{ $event->id }}" class="btn btn-primary">Cancel</a>
+        <a href="/event/{{ $event->id }}" class="btn btn-default">Cancel</a>
     {!! Form::close() !!}
 @endsection

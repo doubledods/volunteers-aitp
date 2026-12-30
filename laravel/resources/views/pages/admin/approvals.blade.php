@@ -88,7 +88,7 @@
             <div class="form-group">
                 <textarea name="list" class="form-control" rows="6" placeholder="One email or username per line (e.g. pasted from NocoDB)"></textarea>
             </div>
-            <button type="submit" class="btn btn-success">Tag with {{ $role->name }}</button>
+            <button type="submit" class="btn btn-primary">Tag with {{ $role->name }}</button>
         </form>
     @elseif(!$roles->reject(function($r) use ($builtIn) { return in_array($r->name, $builtIn); })->count())
         <p>You don't have any custom roles yet. <a href="/roles">Create one on the Roles page</a> first (e.g. <code>aitp-2026</code>).</p>

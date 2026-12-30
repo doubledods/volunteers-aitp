@@ -23,7 +23,7 @@
         @include('partials/form/text', ['name' => 'description', 'label' => 'Description', 'placeholder' => "A short description (optional)"])
         @include('partials/form/file', ['name' => 'file', 'label' => 'Upload'])
 
-        <button type="submit" class="btn btn-success">Upload File</button>
-        <a href="/profile" class="btn btn-primary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Upload File</button>
+        <a href="/profile" class="btn btn-default">Cancel</a>
     {!! Form::close() !!}
 @endsection

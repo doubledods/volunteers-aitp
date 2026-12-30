@@ -162,7 +162,7 @@ foreach($event->days() as $day)
 
         <div class="col-md-12">
             <button type="submit" class="btn btn-primary">Submit</button>
-            <a href="/event/{{ $event->id }}" class="btn btn-danger">Cancel</a>
+            <a href="/event/{{ $event->id }}" class="btn btn-default">Cancel</a>
         </div>
 
         <div class="col-md-12" style="margin-top: 1em">

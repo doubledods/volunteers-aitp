@@ -58,7 +58,7 @@
                                                     <div class="tip hidden">
                                                         {!! nl2br(e($department->description)) !!}
                                                         <hr>
-                                                        <a class="btn btn-primary">Close</a>
+                                                        <a class="btn btn-default">Close</a>
                                                     </div>
                                                 </span>
                                             @endif

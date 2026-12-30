@@ -5,11 +5,11 @@
     <section class="event" data-id="{{ $event->id }}">
         <div class="pull-right relative" style="z-index: 1">
             @can('create-event')
-                <a href="/event/{{ $event->id }}/clone" class="btn btn-primary">Clone Event</a>
+                <a href="/event/{{ $event->id }}/clone" class="btn btn-default">Clone Event</a>
             @endcan
 
             @can('edit-event')
-                <a href="/event/{{ $event->id }}/edit" class="btn btn-primary">Edit Event</a>
+                <a href="/event/{{ $event->id }}/edit" class="btn btn-default">Edit Event</a>
             @endcan
 
             @can('delete-event')
@@ -46,16 +46,16 @@
         @endif
 
         @can('read-department')
-            <a href="/event/{{ $event->id }}/departments" class="btn btn-primary">View All Departments</a>
+            <a href="/event/{{ $event->id }}/departments" class="btn btn-default">View All Departments</a>
         @endcan
 
         @can('read-shift')
-            <a href="/event/{{ $event->id }}/shifts" class="btn btn-primary">View All Shifts</a>
+            <a href="/event/{{ $event->id }}/shifts" class="btn btn-default">View All Shifts</a>
         @endcan
 
         @can('create-schedule')
             <a href="/event/{{ $event->id }}/schedule/create" class="btn btn-primary">Add a Shift to the Schedule</a>
-            <a href="/event/{{$event->id}}/review" class="btn btn-primary">Review Shifts</a>
+            <a href="/event/{{$event->id}}/review" class="btn btn-default">Review Shifts</a>
         @endcan
 
         <div class="clearfix"></div>
@@ -112,7 +112,7 @@
                                             {!! nl2br(e($department->description)) !!}
 
                                             <hr>
-                                            <a class="btn btn-primary">Close</a>
+                                            <a class="btn btn-default">Close</a>
                                         </div>
                                     </span>
                                 @endif
@@ -147,7 +147,7 @@
                                                         {!! nl2br(e($schedule->shift->description)) !!}
 
                                                         <hr>
-                                                        <a class="btn btn-primary">Close</a>
+                                                        <a class="btn btn-default">Close</a>
                                                     </div>
                                                 </span>
                                             @endif
@@ -206,7 +206,7 @@
                                                         {!! nl2br(e($department->description)) !!}
 
                                                         <hr>
-                                                        <a class="btn btn-primary">Close</a>
+                                                        <a class="btn btn-default">Close</a>
                                                     </div>
                                                 </span>
                                             @endif
@@ -241,7 +241,7 @@
                                                                     {!! nl2br(e($schedule->shift->description)) !!}
 
                                                                     <hr>
-                                                                    <a class="btn btn-primary">Close</a>
+                                                                    <a class="btn btn-default">Close</a>
                                                                 </div>
                                                             </span>
                                                         @endif
@@ -274,11 +274,11 @@
             <hr>
 
             @can('create-department')
-                <a href="/event/{{ $event->id }}/department/create" class="btn btn-primary">Create Department</a>
+                <a href="/event/{{ $event->id }}/department/create" class="btn btn-default">Create Department</a>
             @endcan
 
             @can('create-shift')
-                <a href="/event/{{ $event->id }}/shift/create" class="btn btn-primary">Create Shift</a>
+                <a href="/event/{{ $event->id }}/shift/create" class="btn btn-default">Create Shift</a>
             @endcan
         @endif
     </section>

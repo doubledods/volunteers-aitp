@@ -35,8 +35,8 @@ use App\Helpers;
         </div>
 
         <br>
-        <a href="/profile/edit" class="btn btn-primary">Edit Profile</a>
-        <a href="/profile/password/edit" class="btn btn-primary">{{ $user->has_password ? 'Change Password' : 'Add a Password' }}</a>
+        <a href="/profile/edit" class="btn btn-default">Edit Profile</a>
+        <a href="/profile/password/edit" class="btn btn-default">{{ $user->has_password ? 'Change Password' : 'Add a Password' }}</a>
         <hr>
 
         <h3>Additional information</h3>
@@ -77,7 +77,7 @@ use App\Helpers;
         </div>
 
         <br>
-        <a href="/profile/data/edit" class="btn btn-primary">Edit Additional Information</a>
+        <a href="/profile/data/edit" class="btn btn-default">Edit Additional Information</a>
     </div>
 
     <hr>
@@ -114,7 +114,7 @@ use App\Helpers;
         </div>
     @endif
 
-    <a href="/profile/upload" class="btn btn-primary">Upload a File</a>
+    <a href="/profile/upload" class="btn btn-default">Upload a File</a>
 
     <hr>
     <h1>Your Shifts</h1>
