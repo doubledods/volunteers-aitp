@@ -79,6 +79,10 @@ Open the `link` it returns, and tap **Finish**. You should land on the current o
 - Turn off click tracking for the button.
 - Asking again for the same person replaces their link, and the old one stops working. Don't ask again just to send an ordinary announcement.
 
+## See who's been invited
+
+Admins have an **Invites** page (Admin menu). It lists who is waiting, whose link expired, and who has set up their account. **Cancel link** stops a link right away, along with any older ones for the same person, for example when you change your mind about a volunteer. To invite them again, ask for a new link.
+
 ## How it behaves
 
 - Links work once, for 30 days. Opening one doesn't use it up, only **Finish** does. An expired link offers to email a new one, always to the invited address.

@@ -135,6 +135,8 @@ Route::group(['middleware' => ['auth', 'admin']], function()
     Route::post('/settings', 'SettingsController@update');
     Route::post('/settings/mobile-signup', 'SettingsController@updateMobileSignup');
     Route::post('/settings/one-tap', 'SettingsController@updateOneTapSetup');
+    Route::get('/invites', 'InviteController@index');
+    Route::post('/invites/{id}/cancel', 'InviteController@cancel');
 });
 
 // Admin routes

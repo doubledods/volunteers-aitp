@@ -308,6 +308,79 @@ class OneTapSetupTest extends TestCase
         $this->assertTrue(Setting::oneTapSetup());
     }
 
+    private function admin()
+    {
+        $admin = $this->makeUser(['name' => 'boss', 'email' => 'boss@example.org']);
+        UserRole::assign($admin, 'admin');
+
+        return $admin->fresh();
+    }
+
+    public function test_the_invites_page_sorts_people_by_status()
+    {
+        $this->invite(['email' => 'late@example.org', 'full_name' => 'Late Lee']);
+        Carbon::setTestNow(Carbon::now()->addDays(31));
+        $waiting = $this->invite(['email' => 'wait@example.org', 'full_name' => 'Wait <b>Ing</b>']);
+        $this->finish($this->invite(['email' => 'done@example.org']), ['full_name' => 'Done Deal', 'display_name' => 'Donna']);
+        $this->finish($this->invite(['email' => 'gone@example.org']), ['full_name' => 'Gone Girl', 'display_name' => 'Gone']);
+        User::where('email', 'gone@example.org')->first()->delete();
+        $this->invite(['email' => 'code@example.org', 'full_name' => 'Code User']);
+        $this->makeUser(['name' => 'coder', 'email' => 'Code@example.org']);
+
+        $page = $this->actingAs($this->admin())->get('/invites')->assertOk();
+        $page->assertSeeInOrder(['Waiting (1)', 'Wait <b>Ing</b>', 'Expired (1)', 'Late Lee', 'Registered another way (1)', 'coder', 'Set up (2)', 'Done Deal', 'donna']);
+        $page->assertSee('Account deleted since')->assertDontSee('Code User')->assertDontSee(basename($waiting));
+        $page->assertDontSee('Wait <b>Ing</b>', false);
+    }
+
+    public function test_cancelling_stops_every_link_for_that_person()
+    {
+        $old = $this->invite();
+        $new = $this->invite();
+        $other = $this->invite(['email' => 'other@example.org']);
+        $id = Invite::where('email', 'sam@example.org')->latest('id')->first()->id;
+
+        $this->actingAs($this->admin())->post("/invites/$id/cancel")->assertRedirect('/invites')->assertSessionHas('success');
+        $this->post("/invites/$id/cancel")->assertSessionHas('error');
+        $this->get('/logout');
+
+        foreach([$old, $new] as $path)
+        {
+            $this->get($path)->assertNotFound();
+            $this->finish($path)->assertNotFound();
+            $this->post($path . '/renew');
+        }
+
+        $this->assertSame(['boss@example.org'], User::pluck('email')->all());
+        $this->assertCount(0, $this->sentMail());
+        $this->get($other)->assertOk();
+
+        // Changing your mind again works
+        $this->get($this->invite())->assertOk();
+    }
+
+    public function test_a_used_link_cannot_be_cancelled()
+    {
+        $this->finish($this->invite());
+        $this->actingAs($this->admin())->post('/invites/' . Invite::first()->id . '/cancel')->assertSessionHas('error');
+        $this->assertSame(1, Invite::count());
+        $this->assertSame(2, User::count());
+    }
+
+    public function test_only_admins_see_invites()
+    {
+        $this->invite();
+        $id = Invite::first()->id;
+        $user = $this->makeUser(['email' => 'v@example.org']);
+        UserRole::assign($user, 'volunteer');
+
+        $this->get('/invites')->assertDontSee('Sam Example');
+        $this->post("/invites/$id/cancel");
+        $this->actingAs($user->fresh())->get('/invites')->assertDontSee('Sam Example');
+        $this->post("/invites/$id/cancel");
+        $this->assertSame(1, Invite::count());
+    }
+
     public function test_old_unused_invites_are_deleted()
     {
         $this->invite();

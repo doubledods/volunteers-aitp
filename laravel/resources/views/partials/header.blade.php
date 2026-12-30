@@ -16,6 +16,7 @@ $adminLinks =
     'uploads' => 'Uploads',
     'roles' => 'Roles',
     'approvals' => 'Approvals',
+    'invites' => 'Invites',
     'settings' => 'Settings',
 ];
 
@@ -52,7 +53,7 @@ $adminLinks =
                 {{-- On small screens the label shows and the links are listed under it. On wide screens the button opens them. --}}
                 <li class="site-dropdown">
                     <span class="site-dropdown-label">Admin</span>
-                    <button type="button" class="site-dropdown-toggle {{ request()->is('users', 'user/*', 'uploads', 'roles', 'approvals', 'settings') ? 'is-current' : '' }}" aria-expanded="false" aria-controls="admin-links">
+                    <button type="button" class="site-dropdown-toggle {{ request()->is('users', 'user/*', 'uploads', 'roles', 'approvals', 'invites', 'settings') ? 'is-current' : '' }}" aria-expanded="false" aria-controls="admin-links">
                         <span>Admin</span>
                     </button>
 
