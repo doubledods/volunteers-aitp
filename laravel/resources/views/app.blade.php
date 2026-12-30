@@ -4,9 +4,8 @@
         <title>Volunteer Database</title>
         <link rel="shortcut icon" href="/img/favicon.ico"/>
 
-        <!-- Bootstrap styles -->
+        <!-- Bootstrap styles (without bootstrap-theme, which adds gradients and shadows) -->
         <link rel="stylesheet" href="/css/bootstrap.min.css">
-        <link rel="stylesheet" href="/css/bootstrap-theme.min.css">
 
         <!-- Custom styles and scripts, built by Vite into public/build (npm run build) -->
         @vite(['resources/css/main.scss', 'resources/app.js'])

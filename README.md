@@ -231,7 +231,7 @@ If you leave `DISPLAY_NAME_LABEL` and `EVENT_NOUN` out, the app uses the origina
 | Footer credit ("Adapted for use by Anime in the Park") | `laravel/resources/views/partials/footer.blade.php` |
 | About page (title, links to animeinthepark.com, project history) | `laravel/resources/views/pages/about.blade.php` |
 | Browser tab icon | `laravel/public/img/favicon.ico` |
-| Colors and theme | `laravel/resources/css/_general.scss` (the sections marked `aitp`); rebuild with `npm run build` |
+| Colors and font | `laravel/resources/css/_theme.scss`; rebuild with `npm run build` |
 | Emails sent to volunteers | `laravel/resources/views/emails/` (for example, the shift confirmation mentions the event's ticketing page) |
 | "Camp" wording (a burner-event term for a group volunteers belong to): profile fields, the "Most popular camps" report, the "Camp Name" CSV column | `laravel/resources/views/pages/profile/edit-data.blade.php`, `laravel/resources/views/pages/admin/edit-user-profile.blade.php`, `laravel/resources/views/pages/profile/view.blade.php`, `laravel/resources/views/pages/admin/user-profile.blade.php`, `laravel/resources/views/pages/admin/report-list.blade.php`, `laravel/app/Http/Controllers/ReportController.php` |
 | Example role name `aitp-2026` | `laravel/resources/views/pages/admin/roles.blade.php`, `laravel/resources/views/pages/admin/approvals.blade.php`, `laravel/app/Http/Controllers/RoleController.php` |
