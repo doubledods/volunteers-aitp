@@ -43,6 +43,12 @@ $(document).ready(function()
     {
         new Highlight(this);
     });
+
+    // Titles can wrap differently once the site font arrives, so measure again
+    if(document.fonts)
+    {
+        document.fonts.ready.then(calculateSlotSizes);
+    }
 });
 
 function calculateSlotSizes()
@@ -50,13 +56,13 @@ function calculateSlotSizes()
     // If we're using a desktop resolution
     if($('.desktop').style('display') != "none")
     {
-        // Set the height of the shift based on the number of rows
+        // Make each shift at least as tall as its rows of slots. Long titles can make it taller.
         $('.days .shift.row').each(function()
         {
             var rows = parseInt($(this).data('rows'));
             var height = (2 * rows) + 'em';
 
-            $(this).find('.title').style({'height': height});
+            $(this).find('.title').style({'height': 'auto', 'min-height': height});
         });
 
         // Set the position and size of the slots so they line up with the hour lines of the grid
@@ -103,6 +109,7 @@ function calculateSlotSizes()
     else
     {
         $('.days .slot-wrap').attr('style', false);
+        $('.days .shift .title').attr('style', false);
     }
 }
 

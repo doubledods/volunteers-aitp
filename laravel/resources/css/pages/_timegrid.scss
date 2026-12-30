@@ -60,8 +60,12 @@
     padding-top: 0.2em;
     padding-bottom: 0.2em;
 
+    // Lines of a long title sit close together, and a one-line title lines up with its slot
     .title {
         margin: 0;
+        padding-top: 0.3em;
+        padding-bottom: 0.3em;
+        line-height: 1.4;
     }
 }
 
