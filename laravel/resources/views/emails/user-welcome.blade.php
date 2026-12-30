@@ -7,3 +7,9 @@
 <p>
     In case you forget, your username is: <b>{{ $user->name }}</b>
 </p>
+
+@if(\App\Models\Setting::loginLinksEnabled())
+    <p>
+        To log in without a password, <a href="{{ config('app.site_url') }}/login/link">have a login link and code emailed to you</a>.
+    </p>
+@endif

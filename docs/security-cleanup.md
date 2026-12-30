@@ -46,7 +46,7 @@ These are the changes made after the Laravel 13 / PHP 8.4 upgrade on the `modern
 
 **Problem:** The reset token was never cleared, so a reset link kept working for its full 24 hours, even after the password had been changed.
 
-**What changed (`UserController::changePassword`):** After the password is saved, `reset_token` is set to an empty string. It isn't set to `null` because the column is `NOT NULL`, and an empty token can never match the `/forgot/{token}` route. `reset_time` is kept, so the once-a-day reset limit still works.
+**What changed (`UserController::changePassword`):** After the password is saved, `reset_token` is set to an empty string. It isn't set to `null` because the column is `NOT NULL`, and an empty token can never match the `/forgot/{token}` route. `reset_time` is kept.
 
 ### 4. Dead files removed
 

@@ -29,6 +29,13 @@
                 @endforeach
             </select>
         </div>
+
+        <div class="col-sm-12 checkbox">
+            <label>
+                <input type="checkbox" name="no_password" value="1" onchange="this.form.submit()" {{ request('no_password') ? 'checked' : '' }}>
+                Only show accounts without a password
+            </label>
+        </div>
     </form>
     <hr>
 
@@ -40,6 +47,7 @@
                 <th>{{ config('app.display_name_label') }}</th>
                 <th>Email</th>
                 <th>Roles</th>
+                <th>Password</th>
                 <th>Date Registered</th>
             </tr>
         </thead>
@@ -52,6 +60,7 @@
                     <td>{{ Helpers::displayName($user) }}</td>
                     <td>{{ $user->email }}</td>
                     <td>{{ implode(", ", $user->getRoleNames()) }}</a></td>
+                    <td>{{ $user->has_password ? 'Yes' : 'No' }}</td>
                     <td>{{ $user->created_at->format('Y-m-d') }}</td>
                 </tr>
             @endforeach

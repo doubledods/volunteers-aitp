@@ -30,7 +30,23 @@ class AdminController extends Controller
         $search = $request->query('search');
         $roleId = $request->query('role');
 
-        if (!empty($search) and !empty($roleId))
+        if ($request->query('no_password'))
+        {
+            $users = User::where('has_password', false)
+                ->when($roleId, function($query) use($roleId)
+                {
+                    $query->whereHas('roles', function($query) use($roleId) { $query->where('role_id', '=', $roleId); });
+                })
+                ->when($search, function($query) use($search)
+                {
+                    $query->where(function($query) use($search)
+                    {
+                        $query->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%");
+                    });
+                })
+                ->paginate(100);
+        }
+        else if (!empty($search) and !empty($roleId))
         {
             $users = User::whereHas('roles', function($query) use($roleId)
             {

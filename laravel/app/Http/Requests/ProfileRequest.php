@@ -59,6 +59,14 @@ class ProfileRequest extends Request
         $type = $this->request->get('type');
         $rules = $this->rules[$type];
 
+        // Accounts without a password have none to confirm. ProfileController
+        // requires a recent emailed-link login from them instead.
+        if(!Auth::user()->has_password)
+        {
+            if($type == 'account') unset($rules['current_password']);
+            if($type == 'password') unset($rules['password']);
+        }
+
         // Append your current user ID to the name and email rules to prevent duplicate warnings for yourself
         if($type == 'account')
         {

@@ -21,6 +21,11 @@ use App\Helpers;
             <div class="col-sm-10 value">{{ $user->email }}</div>
         </div>
 
+        <div class="row">
+            <div class="col-sm-2 title">Password</div>
+            <div class="col-sm-10 value">{{ $user->has_password ? 'Yes' : 'No (logs in with emailed links)' }}</div>
+        </div>
+
         <h3>Additional information</h3>
 
         <div class="row">

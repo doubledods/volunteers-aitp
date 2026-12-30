@@ -36,7 +36,7 @@ use App\Helpers;
 
         <br>
         <a href="/profile/edit" class="btn btn-primary">Edit Profile</a>
-        <a href="/profile/password/edit" class="btn btn-primary">Change Password</a>
+        <a href="/profile/password/edit" class="btn btn-primary">{{ $user->has_password ? 'Change Password' : 'Add a Password' }}</a>
         <hr>
 
         <h3>Additional information</h3>

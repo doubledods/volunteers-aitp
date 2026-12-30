@@ -84,6 +84,18 @@ class ProfileController extends Controller
         $input = $request->all();
         $user = Auth::user();
 
+        if(!$user->has_password && in_array($input['type'], ['account', 'password']) && !$user->recentlyUsedLoginLink())
+        {
+            if(\App\Models\Setting::loginLinksEnabled())
+            {
+                $request->session()->flash('error', "For your security, open a new login link first, then make this change within 30 minutes.");
+                return redirect('/login/link');
+            }
+
+            $request->session()->flash('error', "Your account has no password yet. Set one here first.");
+            return redirect('/forgot');
+        }
+
         if($input['type'] == 'account')
         {
             $user->name = $input['name'];
@@ -93,6 +105,7 @@ class ProfileController extends Controller
         elseif($input['type'] == 'password')
         {
             $user->password = bcrypt($input['new_password']);
+            $user->has_password = true;
             $user->save();
         }
         elseif($input['type'] == 'data')

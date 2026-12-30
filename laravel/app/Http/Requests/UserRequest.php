@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Http\Requests\Request;
+use App\Models\Setting;
 
 class UserRequest extends Request
 {
@@ -39,7 +40,9 @@ class UserRequest extends Request
                 [
                     'name' => 'required|min:3|unique:users',
                     'email' => 'required|email|unique:users',
-                    'password' => 'required|min:8|confirmed',
+                    'password' => Setting::loginLinksEnabled()
+                        ? 'required_with:password_confirmation|nullable|min:8|confirmed'
+                        : 'required|min:8|confirmed',
                     'invite' => 'required',
                 ];
             break;

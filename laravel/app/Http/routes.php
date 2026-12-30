@@ -25,7 +25,15 @@ Route::get('/login', 'PageController@view');
 Route::get('/logout', 'UserController@logout');
 
 Route::post('/register', 'UserController@create');
-Route::post('/login', 'UserController@login');
+Route::post('/login', 'UserController@login')->middleware(\App\Http\Middleware\ThrottleLogins::class);
+
+// Passwordless login by emailed link
+Route::get('/login/link', 'LoginLinkController@requestForm');
+Route::post('/login/link', 'LoginLinkController@send');
+Route::get('/login/code', 'LoginLinkController@codeForm');
+Route::post('/login/code', 'LoginLinkController@code');
+Route::get('/login/link/{token}', 'LoginLinkController@confirm');
+Route::post('/login/link/{token}', 'LoginLinkController@login');
 
 Route::get('/forgot', 'PageController@view');
 Route::post('/forgot', 'UserController@forgotPassword');
@@ -111,6 +119,13 @@ Route::get('/profile/upload', 'ProfileController@uploadForm');
 Route::post('/profile/upload', 'ProfileController@upload');
 Route::get('/upload/{upload}/file', 'ProfileController@uploadFile');
 
+
+// Site settings
+Route::group(['middleware' => ['auth', 'admin']], function()
+{
+    Route::get('/settings', 'SettingsController@index');
+    Route::post('/settings', 'SettingsController@update');
+});
 
 // Admin routes
 Route::get('/user/{user}/edit', 'AdminController@userProfileEdit');

@@ -14,7 +14,9 @@ use App\Models\User;
 use App\Events\UserRegistered;
 use App\Events\ForgotPassword;
 use Carbon\Carbon;
-use App\Models\Event;
+use App\Http\Middleware\ThrottleLogins;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use App\Models\UserRole;
 
 class UserController extends Controller
@@ -34,8 +36,13 @@ class UserController extends Controller
 
         // Create user based on post input
         $input = $request->all();
-        $input['password'] = bcrypt($input['password']);
+
+        // A password is optional. Without one, store an unguessable value and
+        // the volunteer logs in with emailed links.
+        $hasPassword = !empty($input['password']);
+        $input['password'] = bcrypt($hasPassword ? $input['password'] : Str::random(40));
         $user = User::create($input);
+        $user->forceFill(['has_password' => $hasPassword])->save();
 
         // Is this the first user?
         if($user->id == 1)
@@ -49,6 +56,8 @@ class UserController extends Controller
         }
 
         $this->auth->loginUsingID($user->id);
+        $request->session()->regenerate();
+        $request->session()->put('link_login', ['user' => $user->id, 'at' => time()]);
 
         // Send notification emails
         event(new UserRegistered($user));
@@ -76,6 +85,7 @@ class UserController extends Controller
             // (session fixation) can't be used to ride the logged-in session
             $request->session()->regenerate();
             $request->session()->flash('success', 'You are now logged in!');
+            RateLimiter::clear(ThrottleLogins::key($request->get('name')));
 
             // Update last login date
             $user = Auth::user();
@@ -83,29 +93,7 @@ class UserController extends Controller
             $user->save();
         }
 
-        // Check if an event ID was passed into the URL
-        $urlEvent = $request->get('event');
-
-        if(is_numeric($urlEvent))
-        {
-            $event = Event::find($urlEvent);
-
-            if(!empty($event))
-            {
-                return redirect('/event/' . $event->id);
-            }
-        }
-
-        // Check if there's an ongoing or upcoming event to redirect the user to
-        $event = Event::ongoingOrUpcoming();
-
-        if(!empty($event))
-        {
-            return redirect('/event/' . $event->id);
-        }
-
-        // Fall back to the main page
-        return redirect('/');
+        return $this->redirectAfterLogin($request);
     }
 
     // Log a user out
@@ -133,16 +121,16 @@ class UserController extends Controller
             return back();
         }
 
-        // When was the last reset time?
-        if(!is_null($user->reset_time))
+        // Allow a few reset emails per account, in case one is slow or gets lost
+        $key = 'password-reset:' . $user->id;
+
+        if(RateLimiter::tooManyAttempts($key, 3))
         {
-            // Don't allow resets more than once per day
-            if($user->reset_time->diffInDays(Carbon::now()) < 1)
-            {
-                $request->session()->flash('error', "Your password has already been reset today.");
-                return back();
-            }
+            $request->session()->flash('error', 'Several reset emails have already been sent. Check your spam folder, or try again in 15 minutes.');
+            return back();
         }
+
+        RateLimiter::hit($key, 900);
 
         // Generate a random reset token
         $user->reset_token = bin2hex(openssl_random_pseudo_bytes(8));
@@ -189,11 +177,11 @@ class UserController extends Controller
         }
 
         $user->password = bcrypt($input['password']);
+        $user->has_password = true;
 
         // Reset links are single-use: clear the token once it's been used.
         // Empty string, not null: the column is NOT NULL, and an empty token
         // can never match the /forgot/{token} route.
-        // reset_time is kept so the once-a-day reset limit still applies.
         $user->reset_token = '';
         $user->save();
 

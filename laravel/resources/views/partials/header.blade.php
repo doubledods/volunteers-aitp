@@ -22,6 +22,7 @@
                             <li><a href="/uploads">Uploads</a></li>
                             <li><a href="/roles">Roles</a></li>
                             <li><a href="/approvals">Approvals</a></li>
+                            <li><a href="/settings">Settings</a></li>
                         @endif
 
                         @if(Auth::user()->hasRole('admin') || Auth::user()->hasRole('department-lead'))

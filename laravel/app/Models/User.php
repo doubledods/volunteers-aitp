@@ -22,7 +22,35 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
     protected $fillable = ['name', 'email', 'password'];
     protected $casts = [
         'reset_time' => 'datetime',
+        'login_token_expires_at' => 'datetime',
+        'has_password' => 'boolean',
     ];
+
+    protected $hidden = ['login_token', 'login_code'];
+
+    protected static function booted()
+    {
+        // A login link already sent out must stop working once the email
+        // address or password changes
+        static::updating(function (User $user)
+        {
+            if($user->isDirty(['email', 'password']))
+            {
+                $user->login_token = null;
+                $user->login_token_expires_at = null;
+                $user->login_code = null;
+            }
+        });
+    }
+
+    // Accounts without a password confirm it's really them by having logged in
+    // through an emailed link (or registered) within the last 30 minutes
+    public function recentlyUsedLoginLink()
+    {
+        $login = session('link_login');
+
+        return $login && $login['user'] === $this->id && time() - $login['at'] < 1800;
+    }
 
     // Users have roles
     public function roles()
