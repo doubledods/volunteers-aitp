@@ -13,9 +13,10 @@ class SettingsController extends Controller
     public function index()
     {
         $loginLinks = Setting::loginLinksEnabled();
+        $simpleMobile = Setting::simpleMobileSignup();
         $passwordless = User::where('has_password', false)->count();
 
-        return view('pages/admin/settings', compact('loginLinks', 'passwordless'));
+        return view('pages/admin/settings', compact('loginLinks', 'simpleMobile', 'passwordless'));
     }
 
     public function update(Request $request)
@@ -38,6 +39,15 @@ class SettingsController extends Controller
         }
 
         $request->session()->flash('success', 'Email login links are now ' . ($enabled ? 'on.' : 'off.'));
+        return redirect('/settings');
+    }
+
+    public function updateMobileSignup(Request $request)
+    {
+        $enabled = $request->input('simple_mobile_signup') === '1';
+        Setting::setSimpleMobileSignup($enabled);
+
+        $request->session()->flash('success', 'Simplified mobile signup links are now ' . ($enabled ? 'on.' : 'off.'));
         return redirect('/settings');
     }
 }

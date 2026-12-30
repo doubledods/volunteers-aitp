@@ -125,6 +125,7 @@ Route::group(['middleware' => ['auth', 'admin']], function()
 {
     Route::get('/settings', 'SettingsController@index');
     Route::post('/settings', 'SettingsController@update');
+    Route::post('/settings/mobile-signup', 'SettingsController@updateMobileSignup');
 });
 
 // Admin routes

@@ -23,4 +23,15 @@ class Setting extends Model
     {
         self::updateOrCreate(['name' => 'login_links'], ['value' => $enabled ? '1' : '0']);
     }
+
+    // "Simplify mobile signup links". Off until an admin turns it on
+    public static function simpleMobileSignup()
+    {
+        return optional(self::find('simple_mobile_signup'))->value === '1';
+    }
+
+    public static function setSimpleMobileSignup($enabled)
+    {
+        self::updateOrCreate(['name' => 'simple_mobile_signup'], ['value' => $enabled ? '1' : '0']);
+    }
 }

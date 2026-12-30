@@ -23,4 +23,19 @@
             {{ $loginLinks ? 'Turn login links off' : 'Turn login links on' }}
         </button>
     {!! Form::close() !!}
+
+    <hr>
+
+    <h3>Simplify mobile signup links: <b>{{ $simpleMobile ? 'On' : 'Off' }}</b></h3>
+    <p>
+        When on, phones show each shift once, with the number of spots left and one Sign up button, instead of a button for every spot.
+        Computers still show the full schedule.
+    </p>
+
+    {!! Form::open(['url' => '/settings/mobile-signup']) !!}
+        <input type="hidden" name="simple_mobile_signup" value="{{ $simpleMobile ? '0' : '1' }}">
+        <button type="submit" class="btn {{ $simpleMobile ? 'btn-danger' : 'btn-success' }}">
+            {{ $simpleMobile ? 'Turn simplified links off' : 'Turn simplified links on' }}
+        </button>
+    {!! Form::close() !!}
 @endsection

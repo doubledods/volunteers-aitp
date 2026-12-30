@@ -1,0 +1,100 @@
+// "Simplify mobile signup links" (Settings page). Below 992px each shift becomes a card
+// with one Sign up button per time. The full schedule still shows from 992px up.
+.simple-slots {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .simple-mobile {
+        .slots,
+        .signup-hint {
+            display: none;
+        }
+
+        .simple-slots {
+            display: block;
+            clear: both;
+        }
+
+        .department {
+            padding-left: 0;
+            padding-right: 0;
+
+            > .title {
+                margin-bottom: 0.5em;
+                font-size: 18px;
+            }
+        }
+
+        .shifts {
+            padding: 0;
+            list-style: none;
+        }
+
+        .shift,
+        .shift:hover,
+        .shift.active {
+            margin: 0 0 12px;
+            padding: 12px 15px;
+            border: 1px solid #d5ddd5;
+            border-radius: var(--radius);
+            background-color: transparent;
+
+            > .title {
+                float: none;
+                width: auto;
+                padding: 0;
+                font-size: 16px;
+            }
+        }
+    }
+}
+
+.simple-slot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 10px 0;
+
+    + .simple-slot {
+        border-top: 1px solid #e5eae5;
+    }
+
+    &:last-child {
+        padding-bottom: 0;
+    }
+
+    .btn.btn {
+        min-width: 100px;
+        margin: 0;
+        padding: 10px 16px;
+    }
+
+    p {
+        width: 100%;
+        margin: 0;
+        color: #666;
+    }
+}
+
+.simple-slot-time {
+    b,
+    span {
+        display: block;
+    }
+
+    b {
+        font-size: 18px;
+    }
+}
+
+// Matches your own shifts on the full schedule
+.simple-slot .simple-slot-yours {
+    border: 2px solid var(--color-highlight);
+
+    &::before {
+        content: "\2713\00a0";
+    }
+}

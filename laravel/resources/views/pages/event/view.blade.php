@@ -2,7 +2,10 @@
 @section('width', 'content-wide')
 
 @section('content')
-    <section class="event" data-id="{{ $event->id }}">
+    {{-- One Sign up button per shift on phones. Admins turn this on from the Settings page --}}
+    <?php $simpleMobile = \App\Models\Setting::simpleMobileSignup(); ?>
+
+    <section class="event {{ $simpleMobile ? 'simple-mobile' : '' }}" data-id="{{ $event->id }}">
         <div class="pull-right relative" style="z-index: 1">
             @can('create-event')
                 <a href="/event/{{ $event->id }}/clone" class="btn btn-default">Clone Event</a>
@@ -162,6 +165,10 @@
                                                 @include('partials/event/slot')
                                             @endforeach
                                         </div>
+
+                                        @if($simpleMobile)
+                                            @include('partials/event/simple-slots', ['slots' => $schedule->slots->whereStrict('start_date', null)])
+                                        @endif
                                     </li>
                                 @endforeach
                             </ul>
@@ -256,6 +263,10 @@
                                                             @include('partials/event/slot')
                                                         @endforeach
                                                     </div>
+
+                                                    @if($simpleMobile)
+                                                        @include('partials/event/simple-slots', ['slots' => $schedule->slots->where('start_date', $day->date->format('Y-m-d'))])
+                                                    @endif
                                                 </li>
                                             @endforeach
                                         </ul>

@@ -192,6 +192,7 @@ Coming from the old Laravel 5.6 version? Follow [Upgrading from Laravel 5.6](doc
 How the app behaves, so you don't have to rediscover it from the code. The [field guide](docs/field-guide.md#53-how-the-apps-features-actually-behave) has more detail.
 
 - **Login links:** off by default; admins turn them on from the Settings page. When on, volunteers can log in with an emailed link or 6-digit code (`/login/link`) that works once, for 30 minutes, so a password is optional at registration. Password logins are limited to 10 tries per account per 15 minutes.
+- **Simplify mobile signup links:** off by default; admins turn it on from the Settings page. When on, phones show each shift once with its spots left and one Sign up button. Computers always show the full schedule.
 - **Signups close the day before a shift.** From then on volunteers can't take it online, but admins and department leads can still assign people from the slot page. "Today" is in `APP_TIMEZONE`.
 - **Shift passwords bypass the role check** and give the volunteer that shift's roles. Anyone the password is passed on to gets the same access.
 - **Approvals page** (`/approvals`, admins): see who has a role and shifts for an event, and paste a list of emails or usernames to give them all a role at once.
