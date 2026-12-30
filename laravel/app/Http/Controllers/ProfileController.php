@@ -126,6 +126,13 @@ class ProfileController extends Controller
             {
                 $user->data->update($input);
             }
+
+            // The last step of registering: go and pick a shift, once
+            if($request->session()->pull('just_registered'))
+            {
+                $request->session()->flash('success', ['title' => "You're all set!", 'message' => 'Your details are saved. Now pick a shift.']);
+                return $this->redirectAfterLogin($request);
+            }
         }
 
         $request->session()->flash('success', 'Your profile was updated.');

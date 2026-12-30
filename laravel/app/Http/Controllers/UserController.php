@@ -59,6 +59,9 @@ class UserController extends Controller
         $request->session()->regenerate();
         $request->session()->put('link_login', ['user' => $user->id, 'at' => time()]);
 
+        // Saving their details next sends them on to the event (see ProfileController)
+        $request->session()->put('just_registered', true);
+
         // Send notification emails
         event(new UserRegistered($user));
 
