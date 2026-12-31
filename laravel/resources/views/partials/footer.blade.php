@@ -3,7 +3,7 @@
         <div>
             <h2>Anime in the Park</h2>
             <p>We bring art, music, and cosplay to public parks.<br><br></p>
-            <p><em>Need a login?</em> <a href="https://animeinthepark.com/register/volunteer/">Apply</a> to become a volunteer first.</p>
+            <p><em>Need an invite code or login?</em> <a href="https://animeinthepark.com/register/volunteer/">Apply</a> to become a volunteer first.</p>
         </div>
 
         <nav aria-label="Anime in the Park website">
